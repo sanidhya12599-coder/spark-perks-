@@ -34,14 +34,16 @@
     .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .price { font-size: 16px; font-weight: 800; color: #0f172a; }
     .bits-tag { font-size: 11px; font-weight: 700; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 6px; }
-    .add-btn { width: 100%; background: #4338ca; color: #fff; border: none; border-radius: 9px; padding: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .add-btn { width: 100%; background: #4338ca; color: #fff; border: none; border-radius: 9px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .add-btn:active { transform: scale(0.98); }
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
-    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; max-height: 85vh; overflow-y: auto; padding: 20px; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 20px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
     .close-btn { background: #f1f5f9; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
     .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; gap: 8px; }
     .form-input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 9px; margin-bottom: 10px; font-size: 14px; }
+    .upi-box { display: none; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 12px; }
+    .upi-box img { width: 160px; height: 160px; margin: 8px auto; display: block; border-radius: 8px; background: #fff; padding: 6px; }
     .footer-note { text-align: center; font-size: 13px; color: #64748b; margin-top: 32px; padding: 0 16px; }
   </style>
 </head>
@@ -55,7 +57,7 @@
       <button class="pill pill-bits" onclick="openModal('bitsModal')">⚡ <span id="bitsCount">0</span> Bits</button>
       <button class="pill pill-glass" onclick="openModal('ordersModal')">📦 Orders</button>
       <button class="pill pill-glass" onclick="openModal('cartModal')">🛒 Cart (<span id="cartCount">0</span>)</button>
-      <button class="pill pill-glass" onclick="openModal('adminModal')">👤 Admin</button>
+      <button class="pill pill-glass" onclick="openAdmin()">🔒 Admin</button>
     </div>
     <h1>All Books, Stationery & DIY Store</h1>
     <p>Search any book in the world or shop stationery & DIY kits with doorstep delivery + SparkBits!</p>
@@ -88,10 +90,19 @@
     <div class="modal">
       <div class="modal-head"><h3>🛒 Your Cart</h3><button class="close-btn" onclick="closeModal('cartModal')">✕</button></div>
       <div id="cartItems"></div>
-      <div style="margin-top:14px;font-weight:800;display:flex;justify-content:space-between;">
+      <div style="margin:14px 0;font-weight:800;display:flex;justify-content:space-between;">
         <span>Total:</span><span id="cartTotal">₹0</span>
       </div>
-      <input type="text" id="custAddress" class="form-input" style="margin-top:12px;" placeholder="Enter delivery address & phone" />
+      <input type="text" id="custAddress" class="form-input" placeholder="Enter delivery address & phone" />
+      <select id="payMethod" class="form-input" onchange="toggleUpiBox()">
+        <option value="COD">Cash on Delivery (COD)</option>
+        <option value="UPI">Pay via UPI / QR Code</option>
+      </select>
+      <div class="upi-box" id="upiBox">
+        <div style="font-size:13px;font-weight:700;color:#1e293b;">Scan QR with GPay / PhonePe / Paytm</div>
+        <img id="upiQrImg" src="" alt="UPI QR Code" />
+        <div style="font-size:12px;color:#475569;" id="upiIdLabel"></div>
+      </div>
       <button class="add-btn" onclick="placeOrder()">Place Order & Earn SparkBits</button>
     </div>
   </div>
@@ -116,7 +127,7 @@
   <!-- Admin Modal -->
   <div class="modal-bg" id="adminModal">
     <div class="modal">
-      <div class="modal-head"><h3>👤 Admin — Add Item</h3><button class="close-btn" onclick="closeModal('adminModal')">✕</button></div>
+      <div class="modal-head"><h3>🔓 Admin — Add Item</h3><button class="close-btn" onclick="closeModal('adminModal')">✕</button></div>
       <input type="text" id="admTitle" class="form-input" placeholder="Product / Book Title" />
       <input type="text" id="admAuthor" class="form-input" placeholder="Author or Brand" />
       <select id="admCat" class="form-input">
@@ -126,11 +137,16 @@
         <option value="DIY Kits">DIY Kits</option>
       </select>
       <input type="number" id="admPrice" class="form-input" placeholder="Price in ₹ (e.g. 299)" />
+      <input type="url" id="admImg" class="form-input" placeholder="Custom Image URL (optional)" />
       <button class="add-btn" onclick="addNewProduct()">Add to Store</button>
     </div>
   </div>
 
   <script>
+    // CHANGE THESE TWO SETTINGS TO YOUR OWN PASSWORD & UPI ID:
+    const ADMIN_PASS = "1234";
+    const STORE_UPI_ID = "sparkperks@upi";
+
     const defaultCatalog = [
       { id: 1, title: "NCERT Mathematics Class 10", author: "NCERT", category: "School & NCERT", price: 160, img: "https://openlibrary.org" },
       { id: 2, title: "NCERT Science Textbook", author: "NCERT", category: "School & NCERT", price: 185, img: "https://openlibrary.org" },
@@ -187,22 +203,17 @@
     function filterCategory(cat, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      if (cat === "All") {
-        renderProducts(catalog, "Showing All Store Items");
-      } else {
-        renderProducts(catalog.filter(i => i.category === cat), "Category: " + cat);
-      }
+      if (cat === "All") renderProducts(catalog, "Showing All Store Items");
+      else renderProducts(catalog.filter(i => i.category === cat), "Category: " + cat);
     }
 
     async function searchStore() {
       const q = document.getElementById("searchInput").value.trim();
       if (!q) return renderProducts(catalog, "Showing All Store Items");
-
       const localMatches = catalog.filter(i =>
         i.title.toLowerCase().includes(q.toLowerCase()) ||
         i.author.toLowerCase().includes(q.toLowerCase())
       );
-
       document.getElementById("catalogLabel").textContent = "Searching worldwide books for \"" + q + "\"...";
       try {
         const res = await fetch("https://openlibrary.org" + encodeURIComponent(q) + "&limit=12");
@@ -228,11 +239,17 @@
       saveState();
     }
 
+    function getFinalTotal() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      return Math.max(0, subtotal - discount);
+    }
+
     function renderCart() {
       const box = document.getElementById("cartItems");
       if (!cart.length) {
         box.innerHTML = "<p style='color:#64748b;font-size:14px;'>Your cart is empty.</p>";
         document.getElementById("cartTotal").textContent = "₹0";
+        document.getElementById("upiBox").style.display = "none";
         return;
       }
       box.innerHTML = cart.map((item, idx) => `
@@ -241,9 +258,23 @@
           <button class="close-btn" onclick="removeFromCart(${idx})">Remove</button>
         </div>
       `).join("");
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const finalTotal = Math.max(0, subtotal - discount);
-      document.getElementById("cartTotal").textContent = "₹" + finalTotal + (discount ? " (₹50 Bits off applied)" : "");
+      const finalTotal = getFinalTotal();
+      document.getElementById("cartTotal").textContent = "₹" + finalTotal + (discount ? " (₹50 Bits off)" : "");
+      toggleUpiBox();
+    }
+
+    function toggleUpiBox() {
+      const method = document.getElementById("payMethod").value;
+      const box = document.getElementById("upiBox");
+      if (method === "UPI" && cart.length > 0) {
+        const amt = getFinalTotal();
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(STORE_UPI_ID)}&pn=SparkPerks&am=${amt}&cu=INR`;
+        document.getElementById("upiQrImg").src = "https://qrserver.com" + encodeURIComponent(upiUrl);
+        document.getElementById("upiIdLabel").textContent = `UPI ID: ${STORE_UPI_ID} • Amount: ₹${amt}`;
+        box.style.display = "block";
+      } else {
+        box.style.display = "none";
+      }
     }
 
     function removeFromCart(idx) {
@@ -256,15 +287,16 @@
       if (!cart.length) return alert("Add items to your cart first!");
       const addr = document.getElementById("custAddress").value.trim();
       if (!addr) return alert("Please enter your delivery address.");
-      const total = Math.max(0, cart.reduce((s, i) => s + i.price * i.qty, 0) - discount);
+      const method = document.getElementById("payMethod").value;
+      const total = getFinalTotal();
       const earned = Math.max(10, Math.floor(total / 10));
       bits += earned;
-      orders.unshift({ id: "SP" + Math.floor(10000 + Math.random() * 90000), items: cart.length, total, address: addr, date: new Date().toLocaleDateString() });
+      orders.unshift({ id: "SP" + Math.floor(10000 + Math.random() * 90000), items: cart.length, total, method, address: addr, date: new Date().toLocaleDateString() });
       cart = [];
       discount = 0;
       saveState();
       closeModal("cartModal");
-      alert("Order placed! You earned +" + earned + " SparkBits!");
+      alert(`Order placed via ${method}! You earned +${earned} SparkBits!`);
     }
 
     function redeemBits() {
@@ -276,37 +308,34 @@
       alert("₹50 discount applied to your cart!");
     }
 
+    function openAdmin() {
+      const pass = prompt("Enter Admin Password:");
+      if (pass === ADMIN_PASS) openModal("adminModal");
+      else if (pass !== null) alert("Incorrect password!");
+    }
+
     function addNewProduct() {
       const title = document.getElementById("admTitle").value.trim();
       const author = document.getElementById("admAuthor").value.trim() || "SparkPerks";
       const category = document.getElementById("admCat").value;
       const price = Number(document.getElementById("admPrice").value);
+      const img = document.getElementById("admImg").value.trim() || "https://flaticon.com";
       if (!title || !price) return alert("Enter both title and price.");
-      catalog.unshift({ id: Date.now(), title, author, category, price, img: "https://flaticon.com" });
+      catalog.unshift({ id: Date.now(), title, author, category, price, img });
       saveState();
       renderProducts(catalog, "Showing All Store Items");
       closeModal("adminModal");
       document.getElementById("admTitle").value = "";
       document.getElementById("admAuthor").value = "";
       document.getElementById("admPrice").value = "";
+      document.getElementById("admImg").value = "";
     }
 
     function openModal(id) {
       if (id === "cartModal") renderCart();
       if (id === "ordersModal") {
         document.getElementById("ordersList").innerHTML = orders.length
-          ? orders.map(o => `<div class="list-item"><div><strong>Order #${o.id}</strong> (${o.date})<br><small>${o.items} items • ${o.address}</small></div><strong>₹${o.total}</strong></div>`).join("")
+          ? orders.map(o => `<div class="list-item"><div><strong>Order #${o.id}</strong> (${o.date})<br><small>${o.items} items • ${o.method || "COD"} • ${o.address}</small></div><strong>₹${o.total}</strong></div>`).join("")
           : "<p style='color:#64748b;font-size:14px;'>No orders placed yet.</p>";
       }
-      document.getElementById(id).style.display = "flex";
-    }
 
-    function closeModal(id) {
-      document.getElementById(id).style.display = "none";
-    }
-
-    saveState();
-    renderProducts(catalog, "Showing Featured Catalog");
-  </script>
-</body>
-</html>
