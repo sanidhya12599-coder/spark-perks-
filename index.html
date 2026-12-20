@@ -1,261 +1,288 @@
-];
-    
-const BRANDS_KEY = "sparkperks-brands-v1";
-const PROFILE_KEY = "sparkperks-profile-v1";
-const ACTIVITY_KEY = "sparkperks-activity-v1";
-const VISITS_KEY = "sparkperks-visits-v1";
+      { id: 10, b: "📘 Arihant & Oswaal Guides", c: "exam", t: "15% Off", o: "Save on Exam Prep & Sample Papers", d: "Study guides and practice papers for competitive and school exams.", code: "EXAMPREP15", url: "https://amazon.in", comm: 35 },
+      { id: 11, b: "📗 MTG Learning Media", c: "exam", t: "12% Off", o: "12% Off Olympiad & Science Books", d: "Revision books, workbooks and Olympiad preparation.", code: "MTGSPARK12", url: "https://amazon.in", comm: 30 }
+    ];
 
-function loadStored(key, fallback) {
-  const value = localStorage.getItem(key);
-  if (value === null) return fallback;
-  try {
-    return JSON.parse(value);
-  } catch (error) {
-    console.error(`Could not read saved ${key} data:`, error);
-    return fallback;
-  }
-}
+    const STORAGE = {
+      offers: "sparkperks-offers",
+      stats: "sparkperks-stats",
+      profile: "sparkperks-profile"
+    };
 
-let brands = loadStored(BRANDS_KEY, defaultBrands);
-let activity = loadStored(ACTIVITY_KEY, []);
-let totalVisits = loadStored(VISITS_KEY, 0);
-let activeCat = "all";
+    let currentCat = "all";
+    let offers = readStored(STORAGE.offers, def);
+    let stats = readStored(STORAGE.stats, { clicks: 0, profit: 0, activity: [] });
+    let profile = readStored(STORAGE.profile, { mode: "GPay / UPI", detail: "" });
 
-function persist(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (error) {
-    console.error(`Could not save ${key} data:`, error);
-    alert("Could not save changes in this browser.");
-  }
-}
-
-function safeHttpsUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
-function render() {
-  const query = document.getElementById("q").value.trim().toLowerCase();
-  const grid = document.getElementById("grid");
-  grid.replaceChildren();
-
-  const matches = brands.filter(brand => {
-    const matchesCategory = activeCat === "all" || brand.c === activeCat;
-    const searchable = `${brand.b} ${brand.t} ${brand.o} ${brand.d} ${brand.code}`.toLowerCase();
-    return matchesCategory && searchable.includes(query);
-  });
-
-  if (!matches.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "No matching offers found.";
-    grid.append(empty);
-    return;
-  }
-
-  matches.forEach(brand => {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const content = document.createElement("div");
-    const top = document.createElement("div");
-    top.className = "top";
-
-    const name = document.createElement("span");
-    name.textContent = brand.b;
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = brand.t;
-    top.append(name, tag);
-
-    const offer = document.createElement("div");
-    offer.className = "offer";
-    offer.textContent = brand.o;
-
-    const desc = document.createElement("p");
-    desc.className = "desc";
-    desc.textContent = brand.d;
-
-    const codeRow = document.createElement("div");
-    codeRow.className = "code-row";
-    const code = document.createElement("span");
-    code.textContent = brand.code;
-
-    const copy = document.createElement("button");
-    copy.className = "copy-btn";
-    copy.type = "button";
-    copy.textContent = "Copy";
-    copy.addEventListener("click", () => copyCode(brand.code, copy));
-    codeRow.append(code, copy);
-
-    content.append(top, offer, desc, codeRow);
-
-    const url = safeHttpsUrl(brand.url);
-    let shop;
-    if (url) {
-      shop = document.createElement("a");
-      shop.href = url;
-      shop.target = "_blank";
-      shop.rel = "noopener noreferrer sponsored";
-      shop.addEventListener("click", () => recordVisit(brand));
-    } else {
-      shop = document.createElement("button");
-      shop.type = "button";
-      shop.disabled = true;
-      shop.title = "This offer has no valid HTTPS partner link.";
+    function readStored(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch (error) {
+        console.error(`Could not read ${key} from local storage:`, error);
+        return fallback;
+      }
     }
-    shop.className = "btn";
-    shop.textContent = url ? "Shop & Use Code" : "Link unavailable";
 
-    card.append(content, shop);
-    grid.append(card);
-  });
-}
+    function saveStored(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.error(`Could not save ${key} to local storage:`, error);
+        alert("Could not save your changes in this browser. Check available storage and browser settings.");
+        return false;
+      }
+    }
 
-function setCat(category, button) {
-  activeCat = category;
-  document.querySelectorAll(".cat").forEach(item => item.classList.remove("active"));
-  button.classList.add("active");
-  render();
-}
+    function render() {
+      const grid = document.getElementById("grid");
+      const query = document.getElementById("q").value.trim().toLowerCase();
+      const matches = offers.filter(item => {
+        const categoryMatch = currentCat === "all" || item.c === currentCat;
+        const textMatch = [item.b, item.t, item.o, item.d, item.code]
+          .join(" ")
+          .toLowerCase()
+          .includes(query);
+        return categoryMatch && textMatch;
+      });
 
-async function copyCode(code, button) {
-  try {
-    await navigator.clipboard.writeText(code);
-    button.textContent = "Copied!";
-  } catch (error) {
-    console.error("Could not copy discount code:", error);
-    button.textContent = "Copy failed";
-  }
-  setTimeout(() => { button.textContent = "Copy"; }, 1500);
-}
+      grid.replaceChildren();
 
-function recordVisit(brand) {
-  totalVisits += 1;
-  activity.unshift({
-    brand: brand.b,
-    time: new Date().toLocaleString()
-  });
-  activity = activity.slice(0, 50);
-  persist(VISITS_KEY, totalVisits);
-  persist(ACTIVITY_KEY, activity);
-  updateStats();
-  renderActivity();
-}
+      if (!matches.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "No offers found. Try another search or category.";
+        grid.append(empty);
+        return;
+      }
 
-function updateStats() {
-  document.getElementById("totClicks").textContent = String(totalVisits);
-  document.getElementById("estProfit").textContent = "₹0";
-}
+      matches.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
 
-function renderActivity() {
-  const log = document.getElementById("activityLog");
-  log.replaceChildren();
+        const content = document.createElement("div");
+        const top = document.createElement("div");
+        top.className = "top";
 
-  if (!activity.length) {
-    const empty = document.createElement("p");
-    empty.className = "log-item";
-    empty.textContent = "No buyer visits yet.";
-    log.append(empty);
-    return;
-  }
+        const brand = document.createElement("span");
+        brand.textContent = item.b;
 
-  activity.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "log-item";
-    const brand = document.createElement("span");
-    brand.textContent = item.brand;
-    const time = document.createElement("span");
-    time.textContent = item.time;
-    row.append(brand, time);
-    log.append(row);
-  });
-}
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.t;
+        top.append(brand, tag);
 
-function openAdmin() {
-  document.getElementById("adminModal").style.display = "block";
-  document.getElementById("pinGate").style.display = "block";
-  document.getElementById("adminPanel").style.display = "none";
-  document.getElementById("pinInp").value = "";
-}
+        const offer = document.createElement("p");
+        offer.className = "offer";
+        offer.textContent = item.o;
 
-function closeAdmin() {
-  document.getElementById("adminModal").style.display = "none";
-}
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = item.d;
 
-function checkPin() {
-  if (document.getElementById("pinInp").value !== "1234") {
-    alert("Incorrect PIN.");
-    return;
-  }
+        const codeRow = document.createElement("div");
+        codeRow.className = "code-row";
 
-  document.getElementById("pinGate").style.display = "none";
-  document.getElementById("adminPanel").style.display = "block";
+        const code = document.createElement("span");
+        code.textContent = item.code;
 
-  const profile = loadStored(PROFILE_KEY, {});
-  document.getElementById("payMode").value = profile.mode || "GPay / UPI Transfer";
-  document.getElementById("payDetail").value = profile.detail || "";
-  updateStats();
-  renderActivity();
-}
+        const copyButton = document.createElement("button");
+        copyButton.className = "copy-btn";
+        copyButton.type = "button";
+        copyButton.textContent = "Copy";
+        copyButton.addEventListener("click", () => copyCode(item.code, copyButton));
 
-function saveProfile() {
-  const profile = {
-    mode: document.getElementById("payMode").value,
-    detail: document.getElementById("payDetail").value.trim()
-  };
-  persist(PROFILE_KEY, profile);
-  document.getElementById("profMsg").textContent = "Profile saved in this browser.";
-}
+        codeRow.append(code, copyButton);
+        content.append(top, offer, desc, codeRow);
 
-function addBrand() {
-  const name = document.getElementById("nBrand").value.trim();
-  const category = document.getElementById("nCat").value;
-  const discount = document.getElementById("nDisc").value.trim();
-  const offer = document.getElementById("nOffer").value.trim();
-  const code = document.getElementById("nCode").value.trim();
-  const url = safeHttpsUrl(document.getElementById("nUrl").value.trim());
-  const commission = Number(document.getElementById("nComm").value);
+        const link = document.createElement("a");
+        link.className = "btn";
+        link.textContent = "Shop Now";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.addEventListener("click", () => recordVisit(item));
 
-  if (!name || !discount || !offer || !code || !url || !Number.isFinite(commission) || commission < 0) {
-    alert("Enter all offer details and a valid HTTPS partner link.");
-    return;
-  }
+        card.append(content, link);
+        grid.append(card);
+      });
+    }
 
-  brands.push({
-    id: Date.now(),
-    b: name,
-    c: category,
-    t: discount,
-    o: offer,
-    d: "Use the discount code at checkout.",
-    code,
-    url,
-    comm: commission
-  });
-  persist(BRANDS_KEY, brands);
+    function setCat(category, button) {
+      currentCat = category;
+      document.querySelectorAll(".cat").forEach(cat => cat.classList.remove("active"));
+      button.classList.add("active");
+      render();
+    }
 
-  ["nBrand", "nDisc", "nOffer", "nCode", "nUrl", "nComm"].forEach(id => {
-    document.getElementById(id).value = "";
-  });
-  render();
-  alert("Brand added to this browser.");
-}
+    async function copyCode(code, button) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(code);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = code;
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.append(field);
+          field.select();
+          const copied = document.execCommand("copy");
+          field.remove();
+          if (!copied) throw new Error("Clipboard copy was not available.");
+        }
 
-document.getElementById("adminModal").addEventListener("click", event => {
-  if (event.target.id === "adminModal") closeAdmin();
-});
+        const originalText = button.textContent;
+        button.textContent = "Copied!";
+        window.setTimeout(() => { button.textContent = originalText; }, 1200);
+      } catch (error) {
+        console.error("Could not copy discount code:", error);
+        alert("Could not copy the code. Please select and copy it manually.");
+      }
+    }
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeAdmin();
-});
+    function recordVisit(item) {
+      stats.clicks = Number(stats.clicks) + 1;
+      stats.profit = Number(stats.profit) + (Number(item.comm) || 0);
+      stats.activity = Array.isArray(stats.activity) ? stats.activity : [];
+      stats.activity.unshift({
+        brand: item.b,
+        commission: Number(item.comm) || 0,
+        time: new Date().toLocaleString()
+      });
+      stats.activity = stats.activity.slice(0, 50);
+      saveStored(STORAGE.stats, stats);
+      updateStats();
+    }
 
-render();
-updateStats();
+    function openAdmin() {
+      document.getElementById("adminModal").style.display = "block";
+      document.getElementById("pinGate").style.display = "block";
+      document.getElementById("adminPanel").style.display = "none";
+      document.getElementById("pinInp").value = "";
+      document.getElementById("profMsg").textContent = "";
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    function checkPin() {
+      if (document.getElementById("pinInp").value !== "1234") {
+        alert("Incorrect PIN.");
+        return;
+      }
+
+      document.getElementById("pinGate").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+      document.getElementById("payMode").value = profile.mode || "GPay / UPI";
+      document.getElementById("payDetail").value = profile.detail || "";
+      updateStats();
+      renderActivity();
+    }
+
+    function updateStats() {
+      document.getElementById("totClicks").textContent = String(Number(stats.clicks) || 0);
+      document.getElementById("estProfit").textContent =
+        "₹" + (Number(stats.profit) || 0).toLocaleString("en-IN");
+    }
+
+    function renderActivity() {
+      const log = document.getElementById("activityLog");
+      log.replaceChildren();
+
+      const activity = Array.isArray(stats.activity) ? stats.activity : [];
+      if (!activity.length) {
+        const empty = document.createElement("p");
+        empty.className = "log-item";
+        empty.textContent = "No buyer visits yet.";
+        log.append(empty);
+        return;
+      }
+
+      activity.slice(0, 20).forEach(entry => {
+        const row = document.createElement("div");
+        row.className = "log-item";
+
+        const label = document.createElement("span");
+        label.textContent = `${entry.brand} · ${entry.time}`;
+
+        const amount = document.createElement("strong");
+        amount.textContent = `₹${Number(entry.commission) || 0}`;
+
+        row.append(label, amount);
+        log.append(row);
+      });
+    }
+
+    function saveProfile() {
+      profile = {
+        mode: document.getElementById("payMode").value,
+        detail: document.getElementById("payDetail").value.trim()
+      };
+
+      if (saveStored(STORAGE.profile, profile)) {
+        document.getElementById("profMsg").textContent = "Payout settings saved in this browser.";
+      }
+    }
+
+    function addBrand() {
+      const brand = document.getElementById("nBrand").value.trim();
+      const category = document.getElementById("nCat").value;
+      const badge = document.getElementById("nDisc").value.trim();
+      const title = document.getElementById("nOffer").value.trim();
+      const code = document.getElementById("nCode").value.trim();
+      const url = document.getElementById("nUrl").value.trim();
+      const commission = Number(document.getElementById("nComm").value);
+
+      if (!brand || !badge || !title || !code || !url || !Number.isFinite(commission) || commission < 0) {
+        alert("Fill in all offer fields and enter a non-negative estimated profit.");
+        return;
+      }
+
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(url);
+      } catch {
+        alert("Enter a valid affiliate link.");
+        return;
+      }
+
+      if (parsedUrl.protocol !== "https:") {
+        alert("Affiliate links must use HTTPS.");
+        return;
+      }
+
+      const nextId = offers.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+      const updatedOffers = [...offers, {
+        id: nextId,
+        b: brand,
+        c: category,
+        t: badge,
+        o: title,
+        d: "Use the discount code at checkout. Check the partner's terms for eligibility.",
+        code,
+        url: parsedUrl.href,
+        comm: commission
+      }];
+
+      if (!saveStored(STORAGE.offers, updatedOffers)) return;
+
+      offers = updatedOffers;
+      ["nBrand", "nDisc", "nOffer", "nCode", "nUrl", "nComm"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      render();
+      alert("Offer added to the store.");
+    }
+
+    document.getElementById("adminModal").addEventListener("click", event => {
+      if (event.target.id === "adminModal") closeAdmin();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeAdmin();
+    });
+
+    render();
   </script>
 </body>
 </html>
