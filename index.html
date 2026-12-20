@@ -1,288 +1,105 @@
-      { id: 10, b: "📘 Arihant & Oswaal Guides", c: "exam", t: "15% Off", o: "Save on Exam Prep & Sample Papers", d: "Study guides and practice papers for competitive and school exams.", code: "EXAMPREP15", url: "https://amazon.in", comm: 35 },
-      { id: 11, b: "📗 MTG Learning Media", c: "exam", t: "12% Off", o: "12% Off Olympiad & Science Books", d: "Revision books, workbooks and Olympiad preparation.", code: "MTGSPARK12", url: "https://amazon.in", comm: 30 }
-    ];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SparkPerks — Books, Stationery & DIY Partner Store</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.5; }
+    header { background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff; padding: 1.4rem 1rem 2.2rem; text-align: center; }
+    .nav { max-width: 1050px; margin: 0 auto 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.4rem; font-weight: 800; }
+    .logo span { color: #f59e0b; }
+    .top-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 0.4rem 0.85rem; border-radius: 20px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .controls { max-width: 1050px; margin: -1.2rem auto 1.2rem; padding: 0 1rem; }
+    .search { width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 1rem; margin-bottom: 0.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .cats { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.3rem; }
+    .cat { background: #fff; border: 1px solid #cbd5e1; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #475569; white-space: nowrap; cursor: pointer; }
+    .cat.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .wrap { max-width: 1050px; margin: 0 auto; padding: 0 1rem 2.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: #fff; border-radius: 14px; padding: 1.15rem; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; font-weight: 700; }
+    .tag { font-size: 0.72rem; background: #fef3c7; color: #b45309; padding: 0.25rem 0.5rem; border-radius: 6px; font-weight: 800; }
+    .offer { font-size: 1.08rem; font-weight: 800; color: #4f46e5; margin-bottom: 0.3rem; }
+    .desc { font-size: 0.84rem; color: #64748b; margin-bottom: 0.75rem; }
+    .code-row { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border: 1.5px dashed #94a3b8; padding: 0.4rem 0.7rem; border-radius: 8px; margin-bottom: 0.65rem; font-family: monospace; font-weight: 700; }
+    .copy-btn { background: #fff; border: 1px solid #cbd5e1; padding: 0.22rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .btn { display: block; width: 100%; background: #4f46e5; color: #fff; text-align: center; text-decoration: none; padding: 0.7rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 50; overflow-y: auto; padding: 1rem; }
+    .modal-box { background: #fff; max-width: 520px; margin: 1.5rem auto; border-radius: 16px; padding: 1.25rem; }
+    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1rem; }
+    .stat { background: #eef2ff; padding: 0.75rem; border-radius: 10px; text-align: center; }
+    .stat strong { display: block; font-size: 1.25rem; color: #4f46e5; }
+    .inp, select { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.55rem; font-size: 0.9rem; }
+    .log-item { font-size: 0.82rem; padding: 0.45rem; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; }
+    footer { text-align: center; padding: 1.2rem; font-size: 0.78rem; color: #64748b; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav"><div class="logo">Spark<span>Perks</span></div><button class="top-btn" onclick="openAdmin()">👤 Admin Profile</button></div>
+    <h1>Books, Stationery & DIY Partner Store</h1>
+    <p>Copy discount codes & shop Crossword, Itsy Bitsy DIY, Classmate, Scooboo & more.</p>
+  </header>
+  <div class="controls">
+    <input id="q" class="search" placeholder="Search Crossword, Itsy Bitsy, Classmate, Scooboo, DIY..." onkeyup="render()" />
+    <div class="cats">
+      <button class="cat active" onclick="setCat('all',this)">All</button>
+      <button class="cat" onclick="setCat('books',this)">📚 Books</button>
+      <button class="cat" onclick="setCat('stationery',this)">✏️ Stationery</button>
+      <button class="cat" onclick="setCat('diy',this)">✂️ DIY & Craft</button>
+      <button class="cat" onclick="setCat('exam',this)">📖 Exam Guides</button>
+    </div>
+  </div>
+  <div class="wrap"><div class="grid" id="grid"></div></div>
 
-    const STORAGE = {
-      offers: "sparkperks-offers",
-      stats: "sparkperks-stats",
-      profile: "sparkperks-profile"
-    };
-
-    let currentCat = "all";
-    let offers = readStored(STORAGE.offers, def);
-    let stats = readStored(STORAGE.stats, { clicks: 0, profit: 0, activity: [] });
-    let profile = readStored(STORAGE.profile, { mode: "GPay / UPI", detail: "" });
-
-    function readStored(key, fallback) {
-      try {
-        const value = localStorage.getItem(key);
-        return value === null ? fallback : JSON.parse(value);
-      } catch (error) {
-        console.error(`Could not read ${key} from local storage:`, error);
-        return fallback;
-      }
-    }
-
-    function saveStored(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-        return true;
-      } catch (error) {
-        console.error(`Could not save ${key} to local storage:`, error);
-        alert("Could not save your changes in this browser. Check available storage and browser settings.");
-        return false;
-      }
-    }
-
-    function render() {
-      const grid = document.getElementById("grid");
-      const query = document.getElementById("q").value.trim().toLowerCase();
-      const matches = offers.filter(item => {
-        const categoryMatch = currentCat === "all" || item.c === currentCat;
-        const textMatch = [item.b, item.t, item.o, item.d, item.code]
-          .join(" ")
-          .toLowerCase()
-          .includes(query);
-        return categoryMatch && textMatch;
-      });
-
-      grid.replaceChildren();
-
-      if (!matches.length) {
-        const empty = document.createElement("p");
-        empty.textContent = "No offers found. Try another search or category.";
-        grid.append(empty);
-        return;
-      }
-
-      matches.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const content = document.createElement("div");
-        const top = document.createElement("div");
-        top.className = "top";
-
-        const brand = document.createElement("span");
-        brand.textContent = item.b;
-
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = item.t;
-        top.append(brand, tag);
-
-        const offer = document.createElement("p");
-        offer.className = "offer";
-        offer.textContent = item.o;
-
-        const desc = document.createElement("p");
-        desc.className = "desc";
-        desc.textContent = item.d;
-
-        const codeRow = document.createElement("div");
-        codeRow.className = "code-row";
-
-        const code = document.createElement("span");
-        code.textContent = item.code;
-
-        const copyButton = document.createElement("button");
-        copyButton.className = "copy-btn";
-        copyButton.type = "button";
-        copyButton.textContent = "Copy";
-        copyButton.addEventListener("click", () => copyCode(item.code, copyButton));
-
-        codeRow.append(code, copyButton);
-        content.append(top, offer, desc, codeRow);
-
-        const link = document.createElement("a");
-        link.className = "btn";
-        link.textContent = "Shop Now";
-        link.href = item.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.addEventListener("click", () => recordVisit(item));
-
-        card.append(content, link);
-        grid.append(card);
-      });
-    }
-
-    function setCat(category, button) {
-      currentCat = category;
-      document.querySelectorAll(".cat").forEach(cat => cat.classList.remove("active"));
-      button.classList.add("active");
-      render();
-    }
-
-    async function copyCode(code, button) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(code);
-        } else {
-          const field = document.createElement("textarea");
-          field.value = code;
-          field.style.position = "fixed";
-          field.style.opacity = "0";
-          document.body.append(field);
-          field.select();
-          const copied = document.execCommand("copy");
-          field.remove();
-          if (!copied) throw new Error("Clipboard copy was not available.");
-        }
-
-        const originalText = button.textContent;
-        button.textContent = "Copied!";
-        window.setTimeout(() => { button.textContent = originalText; }, 1200);
-      } catch (error) {
-        console.error("Could not copy discount code:", error);
-        alert("Could not copy the code. Please select and copy it manually.");
-      }
-    }
-
-    function recordVisit(item) {
-      stats.clicks = Number(stats.clicks) + 1;
-      stats.profit = Number(stats.profit) + (Number(item.comm) || 0);
-      stats.activity = Array.isArray(stats.activity) ? stats.activity : [];
-      stats.activity.unshift({
-        brand: item.b,
-        commission: Number(item.comm) || 0,
-        time: new Date().toLocaleString()
-      });
-      stats.activity = stats.activity.slice(0, 50);
-      saveStored(STORAGE.stats, stats);
-      updateStats();
-    }
-
-    function openAdmin() {
-      document.getElementById("adminModal").style.display = "block";
-      document.getElementById("pinGate").style.display = "block";
-      document.getElementById("adminPanel").style.display = "none";
-      document.getElementById("pinInp").value = "";
-      document.getElementById("profMsg").textContent = "";
-    }
-
-    function closeAdmin() {
-      document.getElementById("adminModal").style.display = "none";
-    }
-
-    function checkPin() {
-      if (document.getElementById("pinInp").value !== "1234") {
-        alert("Incorrect PIN.");
-        return;
-      }
-
-      document.getElementById("pinGate").style.display = "none";
-      document.getElementById("adminPanel").style.display = "block";
-      document.getElementById("payMode").value = profile.mode || "GPay / UPI";
-      document.getElementById("payDetail").value = profile.detail || "";
-      updateStats();
-      renderActivity();
-    }
-
-    function updateStats() {
-      document.getElementById("totClicks").textContent = String(Number(stats.clicks) || 0);
-      document.getElementById("estProfit").textContent =
-        "₹" + (Number(stats.profit) || 0).toLocaleString("en-IN");
-    }
-
-    function renderActivity() {
-      const log = document.getElementById("activityLog");
-      log.replaceChildren();
-
-      const activity = Array.isArray(stats.activity) ? stats.activity : [];
-      if (!activity.length) {
-        const empty = document.createElement("p");
-        empty.className = "log-item";
-        empty.textContent = "No buyer visits yet.";
-        log.append(empty);
-        return;
-      }
-
-      activity.slice(0, 20).forEach(entry => {
-        const row = document.createElement("div");
-        row.className = "log-item";
-
-        const label = document.createElement("span");
-        label.textContent = `${entry.brand} · ${entry.time}`;
-
-        const amount = document.createElement("strong");
-        amount.textContent = `₹${Number(entry.commission) || 0}`;
-
-        row.append(label, amount);
-        log.append(row);
-      });
-    }
-
-    function saveProfile() {
-      profile = {
-        mode: document.getElementById("payMode").value,
-        detail: document.getElementById("payDetail").value.trim()
-      };
-
-      if (saveStored(STORAGE.profile, profile)) {
-        document.getElementById("profMsg").textContent = "Payout settings saved in this browser.";
-      }
-    }
-
-    function addBrand() {
-      const brand = document.getElementById("nBrand").value.trim();
-      const category = document.getElementById("nCat").value;
-      const badge = document.getElementById("nDisc").value.trim();
-      const title = document.getElementById("nOffer").value.trim();
-      const code = document.getElementById("nCode").value.trim();
-      const url = document.getElementById("nUrl").value.trim();
-      const commission = Number(document.getElementById("nComm").value);
-
-      if (!brand || !badge || !title || !code || !url || !Number.isFinite(commission) || commission < 0) {
-        alert("Fill in all offer fields and enter a non-negative estimated profit.");
-        return;
-      }
-
-      let parsedUrl;
-      try {
-        parsedUrl = new URL(url);
-      } catch {
-        alert("Enter a valid affiliate link.");
-        return;
-      }
-
-      if (parsedUrl.protocol !== "https:") {
-        alert("Affiliate links must use HTTPS.");
-        return;
-      }
-
-      const nextId = offers.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
-      const updatedOffers = [...offers, {
-        id: nextId,
-        b: brand,
-        c: category,
-        t: badge,
-        o: title,
-        d: "Use the discount code at checkout. Check the partner's terms for eligibility.",
-        code,
-        url: parsedUrl.href,
-        comm: commission
-      }];
-
-      if (!saveStored(STORAGE.offers, updatedOffers)) return;
-
-      offers = updatedOffers;
-      ["nBrand", "nDisc", "nOffer", "nCode", "nUrl", "nComm"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      render();
-      alert("Offer added to the store.");
-    }
-
-    document.getElementById("adminModal").addEventListener("click", event => {
-      if (event.target.id === "adminModal") closeAdmin();
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeAdmin();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <div class="m-head"><h3>👤 Admin Profile & Profit</h3><button onclick="closeAdmin()" style="border:none;background:none;font-size:1.3rem;">✕</button></div>
+      <div id="pinGate">
+        <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.5rem;">Enter Admin PIN (Default: <strong>1234</strong>):</p>
+        <input id="pinInp" type="password" class="inp" placeholder="PIN" /><button class="btn" onclick="checkPin()">Unlock</button>
+      </div>
+      <div id="adminPanel" style="display:none;">
+        <div class="stat-row">
+          <div class="stat"><strong id="totClicks">0</strong><span>Buyer Visits</span></div>
+          <div class="stat"><strong id="estProfit">₹0</strong><span>Est. Profit</span></div>
+        </div>
+        <h4>💸 Payout & Redeem Method</h4>
+        <select id="payMode">
+          <option value="GPay / UPI">GPay / UPI Transfer</option>
+          <option value="Amazon Gift Card">Amazon Gift Card Redeem Code</option>
+          <option value="Google Play Redeem">Google Play Store Redeem Code</option>
+        </select>
+        <input id="payDetail" class="inp" placeholder="GPay UPI ID (e.g., name@okaxis) or Payout Email" />
+        <button class="btn" onclick="saveProfile()" style="margin-bottom:0.8rem;">Save Payout Settings</button>
+        <p id="profMsg" style="color:#10b981;font-size:0.82rem;font-weight:700;margin-bottom:0.6rem;"></p>
+        <h4>➕ Add Brand Link</h4>
+        <input id="nBrand" class="inp" placeholder="Brand Name (e.g., ✂️ Craftangles DIY)" />
+        <select id="nCat"><option value="stationery">Stationery</option><option value="books">Books</option><option value="diy">DIY & Craft</option><option value="exam">Exam Guides</option></select>
+        <input id="nDisc" class="inp" placeholder="Badge (e.g., 20% Off)" />
+        <input id="nOffer" class="inp" placeholder="Offer Title" />
+        <input id="nCode" class="inp" placeholder="Discount Code (e.g., SPARK20)" />
+        <input id="nUrl" class="inp" placeholder="Affiliate Link (https://...)" />
+        <input id="nComm" type="number" class="inp" placeholder="Est. Profit ₹ (e.g., 40)" />
+        <button class="btn" onclick="addBrand()" style="background:#0f172a;margin-bottom:0.8rem;">Add to Store</button>
+        <h4>📊 Buyer Activity</h4>
+        <div id="activityLog" style="max-height:120px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:8px;padding:0.4rem;"></div>
+      </div>
+    </div>
+  </div>
+  <footer><strong>SparkPerks</strong> • Affiliate Disclosure: Qualifying purchases via partner links earn a commission at zero extra cost to you.</footer>
+  <script>
+    const def = [
+      { id: 1, b: "📚 Crossword Bookstores", c: "books", t: "15% Off", o: "Flat 15% Off Novels & Storybooks", d: "Apply code on fiction, non-fiction & kids' books.", code: "SPARKREAD15", url: "https://crossword.in", comm: 45 },
+      { id: 2, b: "✂️ Itsy Bitsy DIY & Craft", c: "diy", t: "20% Off", o: "Flat 20% Off DIY Kits, Resin & Clay", d: "Hobby & DIY craft supplies for school projects.", code: "DIYSPARK20", url: "https://itsybitsy.in", comm: 50 },
+      { id: 3, b: "✏️ Classmate Stationery", c: "stationery", t: "20% Off", o: "Flat 20% Off Notebooks & Geometry Boxes", d: "Save on spiral notebooks, registers & exam pads.", code: "CLASS20", url: "https://amazon.in", comm: 30 },
+      { id: 4, b: "📒 Scooboo Planners & Desk", c: "stationery", t: "10% Off", o: "10% Off Aesthetic Pens & Organizers", d: "Partner code on journaling & study supplies.", code: "SCOOBOO10", url: "https://scooboo.in", comm: 35 },
+      { id: 5, b: "📖 Sapna Book House", c: "books", t: "18% Off", o: "Up to 18% Off Academic & General Books", d: "Savings on textbooks & children's encyclopedias.", code: "SAPNA18", url: "https://sapnaonline.com", comm: 40 },
+      { id: 6, b: "📕 Bookchor Book Boxes", c: "books", t: "₹100 Off", o: "Flat ₹100 Off Pre-Loved & New Novels", d: "Affordable fiction, mystery & manga collections.", code: "CHOR100", url: "https://bookchor.com", comm: 35 },
+      { id: 7, b: "🎨 Camlin & Faber-Castell", c: "diy", t: "18% Off", o: "Flat 18% Off Sketchbooks & Acrylic Paints", d: "Save on drawing kits, brush pens & art sets.", code: "ARTKIT18", url: "https://amazon.in", comm: 25 },
+      { id: 8, b: "🖊️ Parker & Lamy Pens", c: "stationery", t: "25% Off", o: "Up to 25% Off Fountain & Gift Pens", d: "Partner pricing on premium writing instruments.", code: "PARKER25", url: "https://amazon.in", comm: 55 },
+      { id: 9, b: "📝 Navneet & Youva", c: "stationery", t: "22% Off", o: "Flat 22% Off Long Books & Scrapbooks", d: "Bulk savings on school notebooks & project papers.", code: "YOUVA22", url: "https://amazon.in", comm: 25 },
