@@ -337,5 +337,15 @@
         document.getElementById("ordersList").innerHTML = orders.length
           ? orders.map(o => `<div class="list-item"><div><strong>Order #${o.id}</strong> (${o.date})<br><small>${o.items} items • ${o.method || "COD"} • ${o.address}</small></div><strong>₹${o.total}</strong></div>`).join("")
           : "<p style='color:#64748b;font-size:14px;'>No orders placed yet.</p>";
-      }
+      }    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    saveState();
+    renderProducts(catalog, "Showing Featured Catalog");
+  </script>
+</body>
+</html>
+
+
 
