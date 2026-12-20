@@ -3,174 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SparkPerks — Millions of Books, Stationery & DIY Store</title>
+  <title>SparkPerks — All Books, Stationery & DIY Store</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #f8fafc; color: #0f172a; line-height: 1.5; }
-    header { background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff; padding: 1.2rem 1rem 2.1rem; text-align: center; }
-    .nav { max-width: 1050px; margin: 0 auto 0.9rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-    .logo { font-size: 1.35rem; font-weight: 800; }
-    .logo span { color: #f59e0b; }
-    .nav-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .top-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 0.38rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .bit-pill { background: #f59e0b; color: #0f172a; padding: 0.38rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
-    .controls { max-width: 1050px; margin: -1.1rem auto 1.2rem; padding: 0 1rem; }
-    .search-row { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; }
-    .search { flex: 1; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 1rem; }
-    .s-btn { background: #f59e0b; color: #0f172a; border: none; padding: 0 1.2rem; border-radius: 12px; font-weight: 800; cursor: pointer; }
-    .cats { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.3rem; }
-    .cat { background: #fff; border: 1px solid #cbd5e1; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #475569; white-space: nowrap; }
-    .cat.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-    .wrap { max-width: 1050px; margin: 0 auto; padding: 0 1rem 2.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
-    .card { background: #fff; border-radius: 14px; padding: 1rem; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
-    .cover { width: 100%; height: 150px; object-fit: contain; background: #f1f5f9; border-radius: 8px; margin-bottom: 0.6rem; padding: 0.3rem; }
-    .top-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
-    .brand { font-size: 0.72rem; font-weight: 800; color: #6366f1; text-transform: uppercase; }
-    .bit-tag { font-size: 0.7rem; background: #fef3c7; color: #b45309; padding: 0.15rem 0.45rem; border-radius: 6px; font-weight: 800; }
-    .title { font-size: 0.98rem; font-weight: 800; margin-bottom: 0.25rem; }
-    .desc { font-size: 0.8rem; color: #64748b; margin-bottom: 0.7rem; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
-    .price { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
-    .btn { display: block; width: 100%; background: #4f46e5; color: #fff; text-align: center; padding: 0.68rem; border-radius: 10px; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 50; overflow-y: auto; padding: 1rem; }
-    .modal-box { background: #fff; max-width: 500px; margin: 1.5rem auto; border-radius: 16px; padding: 1.25rem; }
-    .inp, select { width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.6rem; font-size: 0.9rem; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem; }
-    .q-btn { background: #e2e8f0; border: none; padding: 0.15rem 0.5rem; border-radius: 5px; font-weight: 800; margin: 0 0.2rem; }
-    footer { text-align: center; padding: 1.2rem; font-size: 0.78rem; color: #64748b; border-top: 1px solid #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6fb; color: #1e293b; padding-bottom: 40px; }
+    .hero { background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%); color: #fff; padding: 20px 16px 28px; text-align: center; }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto 14px; }
+    .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; text-align: left; }
+    .logo span { color: #fbbf24; }
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; max-width: 960px; margin: 0 auto 22px; }
+    .pill { border: none; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .pill-bits { background: #f59e0b; color: #1e1b4b; }
+    .pill-glass { background: rgba(255,255,255,0.16); color: #fff; }
+    .hero h1 { font-size: 26px; font-weight: 800; line-height: 1.25; max-width: 600px; margin: 0 auto 10px; }
+    .hero p { font-size: 14px; color: #e0e7ff; max-width: 540px; margin: 0 auto 20px; line-height: 1.45; }
+    .search-box { display: flex; gap: 8px; max-width: 620px; margin: 0 auto; }
+    .search-box input { flex: 1; padding: 13px 16px; border-radius: 12px; border: none; font-size: 15px; outline: none; }
+    .search-box button { background: #f59e0b; color: #1e1b4b; border: none; border-radius: 12px; padding: 0 20px; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .tabs-bar { background: #fff; padding: 14px 16px; display: flex; gap: 10px; overflow-x: auto; border-bottom: 1px solid #e2e8f0; }
+    .tab-btn { border: 1px solid #e2e8f0; background: #fff; color: #334155; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .tab-btn.active { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .container { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; color: #64748b; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+    .card { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+    .card-img { width: 100%; height: 140px; object-fit: contain; background: #f8fafc; border-radius: 10px; margin-bottom: 10px; padding: 6px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #eef2ff; color: #4338ca; margin-bottom: 6px; width: fit-content; }
+    .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .author { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .price { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .bits-tag { font-size: 11px; font-weight: 700; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 6px; }
+    .add-btn { width: 100%; background: #4338ca; color: #fff; border: none; border-radius: 9px; padding: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .add-btn:active { transform: scale(0.98); }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 440px; max-height: 85vh; overflow-y: auto; padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .close-btn { background: #f1f5f9; border: none; border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; gap: 8px; }
+    .form-input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 9px; margin-bottom: 10px; font-size: 14px; }
+    .footer-note { text-align: center; font-size: 13px; color: #64748b; margin-top: 32px; padding: 0 16px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
+
+  <header class="hero">
+    <div class="brand-row">
       <div class="logo">Spark<span>Perks</span></div>
-      <div class="nav-btns">
-        <span class="bit-pill">⚡ <span id="uBits">0</span> Bits</span>
-        <button class="top-btn" onclick="openTrack()">📦 Orders</button>
-        <button class="top-btn" onclick="openCart()">🛒 Cart (<span id="cCount">0</span>)</button>
-        <button class="top-btn" onclick="openAdm()">👤 Admin</button>
-      </div>
+    </div>
+    <div class="nav-pills">
+      <button class="pill pill-bits" onclick="openModal('bitsModal')">⚡ <span id="bitsCount">0</span> Bits</button>
+      <button class="pill pill-glass" onclick="openModal('ordersModal')">📦 Orders</button>
+      <button class="pill pill-glass" onclick="openModal('cartModal')">🛒 Cart (<span id="cartCount">0</span>)</button>
+      <button class="pill pill-glass" onclick="openModal('adminModal')">👤 Admin</button>
     </div>
     <h1>All Books, Stationery & DIY Store</h1>
     <p>Search any book in the world or shop stationery & DIY kits with doorstep delivery + SparkBits!</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search ANY book (Harry Potter, NCERT...)" onkeydown="if(event.key==='Enter') searchStore()" />
+      <button onclick="searchStore()">Search</button>
+    </div>
   </header>
-  <div class="controls">
-    <div class="search-row">
-      <input id="q" class="search" placeholder="Search ANY book (Harry Potter, NCERT, Manga, Ruskin Bond)..." onkeyup="if(event.key==='Enter')searchAll()" />
-      <button class="s-btn" onclick="searchAll()">Search</button>
-    </div>
-    <div class="cats">
-      <button class="cat active" onclick="loadTopic('bestsellers fiction',this)">📚 All Books</button>
-      <button class="cat" onclick="loadTopic('NCERT CBSE school textbook',this)">📖 School & NCERT</button>
-      <button class="cat" onclick="loadTopic('children adventure storybooks',this)">🧒 Kids & Novels</button>
-      <button class="cat" onclick="loadTopic('manga comics graphic novel',this)">🎌 Manga & Comics</button>
-      <button class="cat" onclick="showStationery(this)">✏️ Stationery & DIY</button>
-    </div>
-  </div>
-  <div class="wrap"><div class="grid" id="grid"></div></div>
-  <div class="modal" id="cartMod">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.8rem;"><h3>🛒 Your Order & Shipping</h3><button onclick="document.getElementById('cartMod').style.display='none'" style="border:none;background:none;font-size:1.2rem;">✕</button></div>
-      <div id="cartList" style="margin-bottom:0.7rem;"></div>
-      <div style="background:#fef3c7;padding:0.5rem;border-radius:8px;font-size:0.82rem;margin-bottom:0.7rem;">⚡ Earn <strong>+<span id="earnBits">0</span> SparkBits</strong>! (<label><input type="checkbox" id="useBits" onchange="renderCart()" /> Redeem <span id="availBits">0</span> Bits = ₹<span id="bitVal">0</span> off</label>)</div>
-      <p style="font-weight:800;margin-bottom:0.7rem;">Total Payable: ₹<span id="cTotal">0</span> • Free Delivery</p>
-      <input id="uName" class="inp" placeholder="Full Name" />
-      <input id="uPhone" class="inp" placeholder="Mobile / WhatsApp Number" />
-      <input id="uAddr" class="inp" placeholder="Delivery Address & Pincode" />
-      <select id="uShip"><option>Pune Express Delivery (1–2 Days)</option><option>Standard All-India Courier (3–5 Days)</option></select>
-      <select id="uPay"><option>Pay via GPay / UPI on Confirmation</option><option>Cash on Delivery (COD)</option></select>
-      <button class="btn" style="background:#10b981;" onclick="placeOrder()">Confirm Order via WhatsApp →</button>
-    </div>
-  </div>
-  <div class="modal" id="trkMod">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.8rem;"><h3>📦 My Orders & SparkBits</h3><button onclick="document.getElementById('trkMod').style.display='none'" style="border:none;background:none;font-size:1.2rem;">✕</button></div>
-      <div id="ordHist" style="font-size:0.86rem;color:#475569;"></div>
-    </div>
-  </div>
-  <div class="modal" id="adm">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.8rem;"><h3>👤 Admin Profit & Settings</h3><button onclick="document.getElementById('adm').style.display='none'" style="border:none;background:none;font-size:1.2rem;">✕</button></div>
-      <div id="gate"><input id="pin" type="password" class="inp" placeholder="Enter PIN (1234)" /><button class="btn" onclick="unlock()">Unlock</button></div>
-      <div id="panel" style="display:none;">
-        <p style="margin-bottom:0.8rem;"><strong>Orders:</strong> <span id="oNum">0</span> | <strong>Net Profit:</strong> ₹<span id="pNum">0</span></p>
-        <input id="wNum" class="inp" placeholder="Your WhatsApp with 91 (e.g., 919876543210)" />
-        <select id="pMode"><option>GPay / UPI Transfer</option><option>Amazon Gift Card Redeem Code</option><option>Google Play Redeem Code</option></select>
-        <input id="pDet" class="inp" placeholder="GPay UPI ID or Redeem Email" />
-        <button class="btn" onclick="saveAdm()">Save Store Settings</button>
-        <p id="aMsg" style="color:#10b981;font-weight:700;margin-top:0.5rem;"></p>
-      </div>
-    </div>
-  </div>
-  <footer><strong>SparkPerks Store</strong> • Live Catalog of All Books, Stationery & DIY Kits</footer>
-  <script>
-    var cart = [], bits = Number(localStorage.getItem('sp_bits') || 0);
-    document.getElementById('uBits').innerText = bits;
-    var statItems = [
-      { brand: 'Classmate', title: '✏️ Classmate Pulse 6-Subject Notebook Combo (Pack of 3)', desc: '300 pages each, smooth A4 paper.', price: 349, profit: 75, bits: 35 },
-      { brand: 'Itsy Bitsy DIY', title: '✂️ Complete Resin Art & Origami DIY Craft Kit', desc: 'Moulds, glitter, 100 origami sheets & glue.', price: 449, profit: 110, bits: 45 },
-      { brand: 'Parker', title: '🖊️ Parker Vector Fountain & Rollerball Gift Set', desc: 'Stainless nib, ink cartridge & gift box.', price: 499, profit: 120, bits: 50 },
-      { brand: 'Camlin & Faber', title: '🎨 48-Shade Brush Pens & A4 Sketchbook Combo', desc: 'Dual-tip brush pens + 140 GSM drawing pad.', price: 379, profit: 85, bits: 38 },
-      { brand: 'Scooboo', title: '📒 Aesthetic Study Planner, Sticky Notes & Pastel Highlighters', desc: 'Complete exam desk organizer bundle.', price: 299, profit: 65, bits: 30 },
-      { brand: 'Smartivity DIY', title: '🧪 Wooden Hydraulic & STEM Science DIY Kit', desc: 'Build working mechanical models at home.', price: 599, profit: 140, bits: 60 }
-    ];
-    function setActive(el) { if (!el) return; var b = document.querySelectorAll('.cat'); for (var i = 0; i < b.length; i++) b[i].classList.remove('active'); el.classList.add('active'); }
-    function loadTopic(topic, el) {
-      setActive(el);
-      document.getElementById('grid').innerHTML = '<p style="padding:1rem;color:#64748b;">Loading books...</p>';
-      fetch('https://googleapis.com' + encodeURIComponent(topic) + '&maxResults=24')
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-          if (!data.items || !data.items.length) { document.getElementById('grid').innerHTML = '<p style="padding:1rem;">No books found. Try another title!</p>'; return; }
-          document.getElementById('grid').innerHTML = data.items.map(function(item) {
-            var v = item.volumeInfo || {};
-            var title = (v.title || 'Book').replace(/'/g, '');
-            var auth = v.authors ? v.authors[0] : 'Bestseller Edition';
-            var img = (v.imageLinks && v.imageLinks.thumbnail) ? v.imageLinks.thumbnail.replace('http:', 'https:') : 'https://placeholder.com';
-            var pages = v.pageCount || 220;
-            var price = Math.min(799, Math.max(249, Math.round(pages * 1.2)));
-            var prof = Math.round(price * 0.22);
-            var b = Math.round(price * 0.1);
-            return '<div class="card"><div><img class="cover" src="' + img + '" /><div class="top-meta"><span class="brand">' + auth + '</span><span class="bit-tag">+' + b + ' Bits</span></div><div class="title">' + title + '</div><p class="desc">' + (v.publisher || 'Paperback / Hardcover') + '</p></div><div><div class="price-row"><span class="price">₹' + price + '</span><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart(\'' + title + '\',' + price + ',' + prof + ',' + b + ')">Add to Cart +</button></div></div>';
-          }).join('');
-        });
-    }
-    function searchAll() { var q = document.getElementById('q').value.trim(); if (q) loadTopic(q, null); }
-    function showStationery(el) {
-      setActive(el);
-      document.getElementById('grid').innerHTML = statItems.map(function(x) {
-        return '<div class="card"><div><div class="top-meta"><span class="brand">' + x.brand + '</span><span class="bit-tag">+' + x.bits + ' Bits</span></div><div class="title">' + x.title + '</div><p class="desc">' + x.desc + '</p></div><div><div class="price-row"><span class="price">₹' + x.price + '</span><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart(\'' + x.title + '\',' + x.price + ',' + x.profit + ',' + x.bits + ')">Add to Cart +</button></div></div>';
-      }).join('');
-    }
-    function addCart(name, price, profit, b) {
-      var found = cart.find(function(x) { return x.name === name; });
-      if (found) { found.qty++; } else { cart.push({ name: name, price: price, profit: profit, bits: b, qty: 1 }); }
-      updCount(); alert(name + ' added! (+' + b + ' Bits)');
-    }
-    function updCount() { var c = 0; for (var i = 0; i < cart.length; i++) c += cart[i].qty; document.getElementById('cCount').innerText = c; }
-    function chgQty(idx, d) { cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx, 1); updCount(); renderCart(); }
-    function openCart() { document.getElementById('cartMod').style.display = 'block'; renderCart(); }
-    function renderCart() {
-      var html = '', tot = 0, eb = 0;
-      for (var i = 0; i < cart.length; i++) {
-        tot += cart[i].price * cart[i].qty; eb += cart[i].bits * cart[i].qty;
-        html += '<div class="cart-item"><span>' + cart[i].name + '</span><div><button class="q-btn" onclick="chgQty(' + i + ',-1)">-</button>' + cart[i].qty + '<button class="q-btn" onclick="chgQty(' + i + ',1)">+</button> <strong>₹' + (cart[i].price * cart[i].qty) + '</strong></div></div>';
-      }
-      document.getElementById('cartList').innerHTML = html || '<p style="color:#64748b;">Cart is empty.</p>';
-      document.getElementById('earnBits').innerText = eb; document.getElementById('availBits').innerText = bits;
-      var disc = document.getElementById('useBits').checked ? Math.min(bits, Math.floor(tot * 0.2)) : 0;
-      document.getElementById('bitVal').innerText = disc; document.getElementById('cTotal').innerText = Math.max(0, tot - disc);
-    }
-    function placeOrder() {
-      if (!cart.length) return alert('Cart is empty!');
-      var n = document.getElementById('uName').value, ph = document.getElementById('uPhone').value, ad = document.getElementById('uAddr').value, sh = document.getElementById('uShip').value, pm = document.getElementById('uPay').value;
-      if (!n || !ph || !ad) return alert('Fill Name, Phone & Address.');
-      var tot = 0, prof = 0, eb = 0, items = [];
-      for (var i = 0; i < cart.length; i++) { tot += cart[i].price * cart[i].qty; prof += cart[i].profit * cart[i].qty; eb += cart[i].bits * cart[i].qty; items.push(cart[i].name + ' x' + cart[i].qty); }
-      var disc = document.getElementById('useBits').checked ? Math.min(bits, Math.floor(tot * 0.2)) : 0;
-      tot -= disc; bits = bits - disc + eb; localStorage.setItem('sp_bits', bits); document.getElementById('uBits').innerText = bits;
-      var oid = 'SP' + Math.floor(1000 + Math.random() * 9000);
-      var hist = JSON.parse(localStorage.getItem('sp_hist') || '[]');
 
-      
+  <nav class="tabs-bar">
+    <button class="tab-btn active" onclick="filterCategory('All', this)">📚 All Books</button>
+    <button class="tab-btn" onclick="filterCategory('School & NCERT', this)">📖 School & NCERT</button>
+    <button class="tab-btn" onclick="filterCategory('Kids & Novels', this)">🧒 Kids & Novels</button>
+    <button class="tab-btn" onclick="filterCategory('Stationery', this)">✏️ Stationery</button>
+    <button class="tab-btn" onclick="filterCategory('DIY Kits', this)">🛠️ DIY Kits</button>
+  </nav>
+
+  <main class="container">
+    <div class="status-bar">
+      <span id="catalogLabel">Showing Featured Catalog</span>
+      <span id="itemCount">0 items</span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="footer-note">SparkPerks Store • Live Catalog of All Books, Stationery & DIY Kits</div>
+
+  <!-- Cart Modal -->
+  <div class="modal-bg" id="cartModal">
+    <div class="modal">
+      <div class="modal-head"><h3>🛒 Your Cart</h3><button class="close-btn" onclick="closeModal('cartModal')">✕</button></div>
+      <div id="cartItems"></div>
+      <div style="margin-top:14px;font-weight:800;display:flex;justify-content:space-between;">
+        <span>Total:</span><span id="cartTotal">₹0</span>
+      </div>
+      <input type="text" id="custAddress" class="form-input" style="margin-top:12px;" placeholder="Enter delivery address & phone" />
+      <button class="add-btn" onclick="placeOrder()">Place Order & Earn SparkBits</button>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div class="modal-bg" id="ordersModal">
+    <div class="modal">
+      <div class="modal-head"><h3>📦 Your Orders</h3><button class="close-btn" onclick="closeModal('ordersModal')">✕</button></div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <!-- Bits Modal -->
+  <div class="modal-bg" id="bitsModal">
+    <div class="modal">
+      <div class="modal-head"><h3>⚡ SparkBits Rewards</h3><button class="close-btn" onclick="closeModal('bitsModal')">✕</button></div>
+      <p style="font-size:14px;line-height:1.5;margin-bottom:12px;">You earn <strong>10 SparkBits</strong> for every ₹100 spent! Redeem 100 Bits for ₹50 off your next order.</p>
+      <button class="add-btn" onclick="redeemBits()">Redeem 100 Bits (₹50 Discount)</button>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal">
+      <div class="modal-head"><h3>👤 Admin — Add Item</h3><button class="close-btn" onclick="closeModal('adminModal')">✕</button></div>
+      <input type="text" id="admTitle" class="form-input" placeholder="Product / Book Title" />
+      <input type="text" id="admAuthor" class="form-input" placeholder="Author or Brand" />
+      <select id="admCat" class="form-input">
+        <option value="School & NCERT">School & NCERT</option>
+        <option value="Kids & Novels">Kids & Novels</option>
+        <option value="Stationery">Stationery</option>
+        <option value="DIY Kits">DIY Kits</option>
+      </select>
+      <input type="number" id="admPrice" class="form-input" placeholder="Price in ₹ (e.g. 299)" />
+      <button class="add-btn" onclick="addNewProduct()">Add to Store</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultCatalog = [
+      { id: 1, title: "NCERT Mathematics Class 10", author: "NCERT", category: "School & NCERT", price: 160, img: "https://openlibrary.org" },
+      { id: 2, title: "NCERT Science Textbook", author: "NCERT", category: "School & NCERT", price: 185, img: "https://openlibrary.org" },
+      { id: 3, title: "Harry Potter and the Philosopher's Stone", author: "J.K. Rowling", category: "Kids & Novels", price: 399, img: "https://openlibrary.org" },
+      { id: 4, title: "Diary of a Wimpy Kid", author: "Jeff Kinney", category: "Kids & Novels", price: 299, img: "https://openlibrary.org" },
+      { id: 5, title: "Premium Gel Pen & Geometry Set (12 Pcs)", author: "SparkStationery", category: "Stationery", price: 149, img: "https://flaticon.com" },
+      { id: 6, title: "Spiral Ruled Notebooks (Pack of 4)", author: "SparkStationery", category: "Stationery", price: 220, img: "https://flaticon.com" },
+      { id: 7, title: "Solar System 3D Working Model DIY Kit", author: "SparkLab DIY", category: "DIY Kits", price: 499, img: "https://flaticon.com" },
+      { id: 8, title: "Junior Robotics & Circuit Builder Kit", author: "SparkLab DIY", category: "DIY Kits", price: 649, img: "https://flaticon.com" }
+    ];
+
+    let catalog = JSON.parse(localStorage.getItem("sp_catalog")) || defaultCatalog;
+    let cart = JSON.parse(localStorage.getItem("sp_cart")) || [];
+    let orders = JSON.parse(localStorage.getItem("sp_orders")) || [];
+    let bits = Number(localStorage.getItem("sp_bits")) || 0;
+    let discount = 0;
+
+    function saveState() {
+      localStorage.setItem("sp_catalog", JSON.stringify(catalog));
+      localStorage.setItem("sp_cart", JSON.stringify(cart));
+      localStorage.setItem("sp_orders", JSON.stringify(orders));
+      localStorage.setItem("sp_bits", bits);
+      document.getElementById("bitsCount").textContent = bits;
+      document.getElementById("cartCount").textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+    }
+
+    function renderProducts(items, labelText) {
+      const grid = document.getElementById("productGrid");
+      document.getElementById("catalogLabel").textContent = labelText;
+      document.getElementById("itemCount").textContent = items.length + " items";
+      if (!items.length) {
+        grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;color:#64748b;padding:24px;'>No items found. Try another search!</p>";
+        return;
+      }
+      grid.innerHTML = items.map(item => `
+        <div class="card">
+          <div>
+            <img class="card-img" src="${item.img}" alt="${item.title}" onerror="this.src='https://flaticon.com'" />
+            <span class="badge">${item.category}</span>
+            <h3>${item.title}</h3>
+            <div class="author">${item.author}</div>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">₹${item.price}</span>
+              <span class="bits-tag">+${Math.max(5, Math.floor(item.price / 10))} Bits</span>
+            </div>
+            <button class="add-btn" onclick='addToCart(${JSON.stringify(item).replace(/'/g, "&apos;")})'>+ Add to Cart</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterCategory(cat, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (cat === "All") {
+        renderProducts(catalog, "Showing All Store Items");
+      } else {
+        renderProducts(catalog.filter(i => i.category === cat), "Category: " + cat);
+      }
+    }
+
+    async function searchStore() {
+      const q = document.getElementById("searchInput").value.trim();
+      if (!q) return renderProducts(catalog, "Showing All Store Items");
+
+      const localMatches = catalog.filter(i =>
+        i.title.toLowerCase().includes(q.toLowerCase()) ||
+        i.author.toLowerCase().includes(q.toLowerCase())
+      );
+
+      document.getElementById("catalogLabel").textContent = "Searching worldwide books for \"" + q + "\"...";
+      try {
+        const res = await fetch("https://openlibrary.org" + encodeURIComponent(q) + "&limit=12");
+        const data = await res.json();
+        const apiBooks = (data.docs || []).map((b, idx) => ({
+          id: "ol_" + idx + "_" + Date.now(),
+          title: b.title || "Untitled Book",
+          author: (b.author_name && b.author_name[0]) || "Unknown Author",
+          category: "World Books",
+          price: 249 + ((idx * 30) % 250),
+          img: b.cover_i ? "https://openlibrary.org" + b.cover_i + "-M.jpg" : "https://flaticon.com"
+        }));
+        renderProducts([...localMatches, ...apiBooks], "Search Results for \"" + q + "\"");
+      } catch (e) {
+        renderProducts(localMatches, "Local Results for \"" + q + "\"");
+      }
+    }
+
+    function addToCart(item) {
+      const existing = cart.find(c => c.title === item.title);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      saveState();
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      if (!cart.length) {
+        box.innerHTML = "<p style='color:#64748b;font-size:14px;'>Your cart is empty.</p>";
+        document.getElementById("cartTotal").textContent = "₹0";
+        return;
+      }
+      box.innerHTML = cart.map((item, idx) => `
+        <div class="list-item">
+          <div><strong>${item.title}</strong><br><small>₹${item.price} × ${item.qty}</small></div>
+          <button class="close-btn" onclick="removeFromCart(${idx})">Remove</button>
+        </div>
+      `).join("");
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const finalTotal = Math.max(0, subtotal - discount);
+      document.getElementById("cartTotal").textContent = "₹" + finalTotal + (discount ? " (₹50 Bits off applied)" : "");
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      saveState();
+      renderCart();
+    }
+
+    function placeOrder() {
+      if (!cart.length) return alert("Add items to your cart first!");
+      const addr = document.getElementById("custAddress").value.trim();
+      if (!addr) return alert("Please enter your delivery address.");
+      const total = Math.max(0, cart.reduce((s, i) => s + i.price * i.qty, 0) - discount);
+      const earned = Math.max(10, Math.floor(total / 10));
+      bits += earned;
+      orders.unshift({ id: "SP" + Math.floor(10000 + Math.random() * 90000), items: cart.length, total, address: addr, date: new Date().toLocaleDateString() });
+      cart = [];
+      discount = 0;
+      saveState();
+      closeModal("cartModal");
+      alert("Order placed! You earned +" + earned + " SparkBits!");
+    }
+
+    function redeemBits() {
+      if (bits < 100) return alert("You need at least 100 SparkBits to redeem ₹50 off!");
+      bits -= 100;
+      discount = 50;
+      saveState();
+      closeModal("bitsModal");
+      alert("₹50 discount applied to your cart!");
+    }
+
+    function addNewProduct() {
+      const title = document.getElementById("admTitle").value.trim();
+      const author = document.getElementById("admAuthor").value.trim() || "SparkPerks";
+      const category = document.getElementById("admCat").value;
+      const price = Number(document.getElementById("admPrice").value);
+      if (!title || !price) return alert("Enter both title and price.");
+      catalog.unshift({ id: Date.now(), title, author, category, price, img: "https://flaticon.com" });
+      saveState();
+      renderProducts(catalog, "Showing All Store Items");
+      closeModal("adminModal");
+      document.getElementById("admTitle").value = "";
+      document.getElementById("admAuthor").value = "";
+      document.getElementById("admPrice").value = "";
+    }
+
+    function openModal(id) {
+      if (id === "cartModal") renderCart();
+      if (id === "ordersModal") {
+        document.getElementById("ordersList").innerHTML = orders.length
+          ? orders.map(o => `<div class="list-item"><div><strong>Order #${o.id}</strong> (${o.date})<br><small>${o.items} items • ${o.address}</small></div><strong>₹${o.total}</strong></div>`).join("")
+          : "<p style='color:#64748b;font-size:14px;'>No orders placed yet.</p>";
+      }
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    saveState();
+    renderProducts(catalog, "Showing Featured Catalog");
+  </script>
+</body>
+</html>
