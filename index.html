@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SparkPerks Store — Books, Stationery & DIY Kits</title>
+  <title>SparkPerks — Millions of Books, Stationery & DIY Store</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
     body { background: #f8fafc; color: #0f172a; line-height: 1.5; }
@@ -15,27 +15,29 @@
     .top-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 0.38rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .bit-pill { background: #f59e0b; color: #0f172a; padding: 0.38rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
     .controls { max-width: 1050px; margin: -1.1rem auto 1.2rem; padding: 0 1rem; }
-    .search { width: 100%; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 1rem; margin-bottom: 0.8rem; }
+    .search-row { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; }
+    .search { flex: 1; padding: 0.85rem 1rem; border-radius: 12px; border: 1px solid #cbd5e1; font-size: 1rem; }
+    .s-btn { background: #f59e0b; color: #0f172a; border: none; padding: 0 1.2rem; border-radius: 12px; font-weight: 800; cursor: pointer; }
     .cats { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.3rem; }
     .cat { background: #fff; border: 1px solid #cbd5e1; padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #475569; white-space: nowrap; }
     .cat.active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
     .wrap { max-width: 1050px; margin: 0 auto; padding: 0 1rem 2.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-    .card { background: #fff; border-radius: 14px; padding: 1.1rem; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
-    .top-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
-    .brand { font-size: 0.75rem; font-weight: 800; color: #6366f1; text-transform: uppercase; }
-    .bit-tag { font-size: 0.72rem; background: #fef3c7; color: #b45309; padding: 0.18rem 0.5rem; border-radius: 6px; font-weight: 800; }
-    .title { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.3rem; }
-    .desc { font-size: 0.84rem; color: #64748b; margin-bottom: 0.8rem; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
-    .price { font-size: 1.2rem; font-weight: 800; color: #0f172a; }
-    .mrp { font-size: 0.85rem; color: #94a3b8; text-decoration: line-through; margin-left: 0.4rem; }
-    .btn { display: block; width: 100%; background: #4f46e5; color: #fff; text-align: center; padding: 0.72rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+    .card { background: #fff; border-radius: 14px; padding: 1rem; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
+    .cover { width: 100%; height: 150px; object-fit: contain; background: #f1f5f9; border-radius: 8px; margin-bottom: 0.6rem; padding: 0.3rem; }
+    .top-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+    .brand { font-size: 0.72rem; font-weight: 800; color: #6366f1; text-transform: uppercase; }
+    .bit-tag { font-size: 0.7rem; background: #fef3c7; color: #b45309; padding: 0.15rem 0.45rem; border-radius: 6px; font-weight: 800; }
+    .title { font-size: 0.98rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .desc { font-size: 0.8rem; color: #64748b; margin-bottom: 0.7rem; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+    .price { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+    .btn { display: block; width: 100%; background: #4f46e5; color: #fff; text-align: center; padding: 0.68rem; border-radius: 10px; font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75); z-index: 50; overflow-y: auto; padding: 1rem; }
     .modal-box { background: #fff; max-width: 500px; margin: 1.5rem auto; border-radius: 16px; padding: 1.25rem; }
     .inp, select { width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.6rem; font-size: 0.9rem; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
-    .q-btn { background: #e2e8f0; border: none; padding: 0.15rem 0.5rem; border-radius: 5px; font-weight: 800; margin: 0 0.25rem; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem; }
+    .q-btn { background: #e2e8f0; border: none; padding: 0.15rem 0.5rem; border-radius: 5px; font-weight: 800; margin: 0 0.2rem; }
     footer { text-align: center; padding: 1.2rem; font-size: 0.78rem; color: #64748b; border-top: 1px solid #e2e8f0; }
   </style>
 </head>
@@ -45,45 +47,39 @@
       <div class="logo">Spark<span>Perks</span></div>
       <div class="nav-btns">
         <span class="bit-pill">⚡ <span id="uBits">0</span> Bits</span>
-        <button class="top-btn" onclick="openTrack()">📦 Track Order</button>
+        <button class="top-btn" onclick="openTrack()">📦 Orders</button>
         <button class="top-btn" onclick="openCart()">🛒 Cart (<span id="cCount">0</span>)</button>
         <button class="top-btn" onclick="openAdm()">👤 Admin</button>
       </div>
     </div>
-    <h1>Books, Stationery & DIY Kits Delivered</h1>
-    <p>Shop real products shipped to your doorstep & earn <strong>SparkBits</strong> on every order!</p>
+    <h1>All Books, Stationery & DIY Store</h1>
+    <p>Search any book in the world or shop stationery & DIY kits with doorstep delivery + SparkBits!</p>
   </header>
   <div class="controls">
-    <input id="q" class="search" placeholder="Search Crossword books, Classmate notebooks, Parker pens, DIY kits..." onkeyup="filterCards()" />
+    <div class="search-row">
+      <input id="q" class="search" placeholder="Search ANY book (Harry Potter, NCERT, Manga, Ruskin Bond)..." onkeyup="if(event.key==='Enter')searchAll()" />
+      <button class="s-btn" onclick="searchAll()">Search</button>
+    </div>
     <div class="cats">
-      <button class="cat active" onclick="setCat('all',this)">All Products</button>
-      <button class="cat" onclick="setCat('books',this)">📚 Books</button>
-      <button class="cat" onclick="setCat('stationery',this)">✏️ Stationery</button>
-      <button class="cat" onclick="setCat('diy',this)">✂️ DIY & Craft</button>
+      <button class="cat active" onclick="loadTopic('bestsellers fiction',this)">📚 All Books</button>
+      <button class="cat" onclick="loadTopic('NCERT CBSE school textbook',this)">📖 School & NCERT</button>
+      <button class="cat" onclick="loadTopic('children adventure storybooks',this)">🧒 Kids & Novels</button>
+      <button class="cat" onclick="loadTopic('manga comics graphic novel',this)">🎌 Manga & Comics</button>
+      <button class="cat" onclick="showStationery(this)">✏️ Stationery & DIY</button>
     </div>
   </div>
-  <div class="wrap">
-    <div class="grid" id="grid">
-      <div class="card" data-cat="books"><div><div class="top-meta"><span class="brand">Crossword Selection</span><span class="bit-tag">+40 Bits</span></div><div class="title">📚 Bestselling Mystery & Adventure Novel Pack</div><p class="desc">Set of 2 hardcover storybooks for young readers & teens.</p></div><div><div class="price-row"><div><span class="price">₹399</span><span class="mrp">₹499</span></div><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart('Crossword Novel Pack',399,90,40)">Add to Cart +</button></div></div>
-      <div class="card" data-cat="stationery"><div><div class="top-meta"><span class="brand">Classmate</span><span class="bit-tag">+35 Bits</span></div><div class="title">✏️ Classmate Pulse 6-Subject Spiral Notebook Combo (3 Pack)</div><p class="desc">300 pages each, smooth paper, A4 size for school & college.</p></div><div><div class="price-row"><div><span class="price">₹349</span><span class="mrp">₹420</span></div><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart('Classmate 3-Pack Notebooks',349,75,35)">Add to Cart +</button></div></div>
-      <div class="card" data-cat="diy"><div><div class="top-meta"><span class="brand">Itsy Bitsy DIY</span><span class="bit-tag">+45 Bits</span></div><div class="title">✂️ Complete Resin Art & Origami DIY Craft Kit</div><p class="desc">Includes moulds, glitter, 100 origami sheets & glue for school projects.</p></div><div><div class="price-row"><div><span class="price">₹449</span><span class="mrp">₹599</span></div><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart('Itsy Bitsy DIY Craft Kit',449,110,45)">Add to Cart +</button></div></div>
-      <div class="card" data-cat="stationery"><div><div class="top-meta"><span class="brand">Parker</span><span class="bit-tag">+50 Bits</span></div><div class="title">🖊️ Parker Vector Fountain & Rollerball Gift Set</div><p class="desc">Includes blue ink cartridge, stainless nib & gift box.</p></div><div><div class="price-row"><div><span class="price">₹499</span><span class="mrp">₹650</span></div><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart('Parker Gift Pen Set',499,120,50)">Add to Cart +</button></div></div>
-      <div class="card" data-cat="diy"><div><div class="top-meta"><span class="brand">Camlin & Faber</span><span class="bit-tag">+38 Bits</span></div><div class="title">🎨 48-Shade Brush Pens & A4 Sketchbook Art Combo</div><p class="desc">Dual-tip watercolor brush pens + 140 GSM spiral drawing pad.</p></div><div><div class="price-row"><div><span class="price">₹379</span><span class="mrp">₹480</span></div><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart('Camlin 48 Brush Pen Combo',379,85,38)">Add to Cart +</button></div></div>
-      <div class="card" data-cat="books"><div><div class="top-meta"><span class="brand">Oswaal & NCERT</span><span class="bit-tag">+55 Bits</span></div><div class="title">📖 Class 6–10 All-Subject Question Bank & Olympiad Set</div><p class="desc">Latest syllabus solved papers, mind maps & practice worksheets.</p></div><div><div class="price-row"><div><span class="price">₹549</span><span class="mrp">₹699</span></div><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart('Oswaal Exam Guide Set',549,130,55)">Add to Cart +</button></div></div>
-    </div>
-  </div>
+  <div class="wrap"><div class="grid" id="grid"></div></div>
   <div class="modal" id="cartMod">
     <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.8rem;"><h3>🛒 Your Cart & Shipping</h3><button onclick="document.getElementById('cartMod').style.display='none'" style="border:none;background:none;font-size:1.2rem;">✕</button></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.8rem;"><h3>🛒 Your Order & Shipping</h3><button onclick="document.getElementById('cartMod').style.display='none'" style="border:none;background:none;font-size:1.2rem;">✕</button></div>
       <div id="cartList" style="margin-bottom:0.7rem;"></div>
-      <div style="background:#fef3c7;padding:0.5rem;border-radius:8px;font-size:0.82rem;margin-bottom:0.7rem;">⚡ You will earn <strong>+<span id="earnBits">0</span> SparkBits</strong> on this order! (<label><input type="checkbox" id="useBits" onchange="renderCart()" /> Redeem <span id="availBits">0</span> Bits = ₹<span id="bitVal">0</span> off</label>)</div>
+      <div style="background:#fef3c7;padding:0.5rem;border-radius:8px;font-size:0.82rem;margin-bottom:0.7rem;">⚡ Earn <strong>+<span id="earnBits">0</span> SparkBits</strong>! (<label><input type="checkbox" id="useBits" onchange="renderCart()" /> Redeem <span id="availBits">0</span> Bits = ₹<span id="bitVal">0</span> off</label>)</div>
       <p style="font-weight:800;margin-bottom:0.7rem;">Total Payable: ₹<span id="cTotal">0</span> • Free Delivery</p>
       <input id="uName" class="inp" placeholder="Full Name" />
       <input id="uPhone" class="inp" placeholder="Mobile / WhatsApp Number" />
       <input id="uAddr" class="inp" placeholder="Delivery Address & Pincode" />
       <select id="uShip"><option>Pune Express Delivery (1–2 Days)</option><option>Standard All-India Courier (3–5 Days)</option></select>
-      <select id="uPay"><option>Pay
-        via GPay / UPI on Confirmation</option><option>Cash on Delivery (COD)</option></select>
+      <select id="uPay"><option>Pay via GPay / UPI on Confirmation</option><option>Cash on Delivery (COD)</option></select>
       <button class="btn" style="background:#10b981;" onclick="placeOrder()">Confirm Order via WhatsApp →</button>
     </div>
   </div>
@@ -107,10 +103,46 @@
       </div>
     </div>
   </div>
-  <footer><strong>SparkPerks Store</strong> • Earn SparkBits on Every Order • Fast Delivery</footer>
+  <footer><strong>SparkPerks Store</strong> • Live Catalog of All Books, Stationery & DIY Kits</footer>
   <script>
-    var cart = [], curCat = 'all', bits = Number(localStorage.getItem('sp_bits') || 0);
+    var cart = [], bits = Number(localStorage.getItem('sp_bits') || 0);
     document.getElementById('uBits').innerText = bits;
+    var statItems = [
+      { brand: 'Classmate', title: '✏️ Classmate Pulse 6-Subject Notebook Combo (Pack of 3)', desc: '300 pages each, smooth A4 paper.', price: 349, profit: 75, bits: 35 },
+      { brand: 'Itsy Bitsy DIY', title: '✂️ Complete Resin Art & Origami DIY Craft Kit', desc: 'Moulds, glitter, 100 origami sheets & glue.', price: 449, profit: 110, bits: 45 },
+      { brand: 'Parker', title: '🖊️ Parker Vector Fountain & Rollerball Gift Set', desc: 'Stainless nib, ink cartridge & gift box.', price: 499, profit: 120, bits: 50 },
+      { brand: 'Camlin & Faber', title: '🎨 48-Shade Brush Pens & A4 Sketchbook Combo', desc: 'Dual-tip brush pens + 140 GSM drawing pad.', price: 379, profit: 85, bits: 38 },
+      { brand: 'Scooboo', title: '📒 Aesthetic Study Planner, Sticky Notes & Pastel Highlighters', desc: 'Complete exam desk organizer bundle.', price: 299, profit: 65, bits: 30 },
+      { brand: 'Smartivity DIY', title: '🧪 Wooden Hydraulic & STEM Science DIY Kit', desc: 'Build working mechanical models at home.', price: 599, profit: 140, bits: 60 }
+    ];
+    function setActive(el) { if (!el) return; var b = document.querySelectorAll('.cat'); for (var i = 0; i < b.length; i++) b[i].classList.remove('active'); el.classList.add('active'); }
+    function loadTopic(topic, el) {
+      setActive(el);
+      document.getElementById('grid').innerHTML = '<p style="padding:1rem;color:#64748b;">Loading books...</p>';
+      fetch('https://googleapis.com' + encodeURIComponent(topic) + '&maxResults=24')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (!data.items || !data.items.length) { document.getElementById('grid').innerHTML = '<p style="padding:1rem;">No books found. Try another title!</p>'; return; }
+          document.getElementById('grid').innerHTML = data.items.map(function(item) {
+            var v = item.volumeInfo || {};
+            var title = (v.title || 'Book').replace(/'/g, '');
+            var auth = v.authors ? v.authors[0] : 'Bestseller Edition';
+            var img = (v.imageLinks && v.imageLinks.thumbnail) ? v.imageLinks.thumbnail.replace('http:', 'https:') : 'https://placeholder.com';
+            var pages = v.pageCount || 220;
+            var price = Math.min(799, Math.max(249, Math.round(pages * 1.2)));
+            var prof = Math.round(price * 0.22);
+            var b = Math.round(price * 0.1);
+            return '<div class="card"><div><img class="cover" src="' + img + '" /><div class="top-meta"><span class="brand">' + auth + '</span><span class="bit-tag">+' + b + ' Bits</span></div><div class="title">' + title + '</div><p class="desc">' + (v.publisher || 'Paperback / Hardcover') + '</p></div><div><div class="price-row"><span class="price">₹' + price + '</span><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart(\'' + title + '\',' + price + ',' + prof + ',' + b + ')">Add to Cart +</button></div></div>';
+          }).join('');
+        });
+    }
+    function searchAll() { var q = document.getElementById('q').value.trim(); if (q) loadTopic(q, null); }
+    function showStationery(el) {
+      setActive(el);
+      document.getElementById('grid').innerHTML = statItems.map(function(x) {
+        return '<div class="card"><div><div class="top-meta"><span class="brand">' + x.brand + '</span><span class="bit-tag">+' + x.bits + ' Bits</span></div><div class="title">' + x.title + '</div><p class="desc">' + x.desc + '</p></div><div><div class="price-row"><span class="price">₹' + x.price + '</span><span style="font-size:0.75rem;color:#10b981;font-weight:700;">In Stock</span></div><button class="btn" onclick="addCart(\'' + x.title + '\',' + x.price + ',' + x.profit + ',' + x.bits + ')">Add to Cart +</button></div></div>';
+      }).join('');
+    }
     function addCart(name, price, profit, b) {
       var found = cart.find(function(x) { return x.name === name; });
       if (found) { found.qty++; } else { cart.push({ name: name, price: price, profit: profit, bits: b, qty: 1 }); }
@@ -140,5 +172,5 @@
       tot -= disc; bits = bits - disc + eb; localStorage.setItem('sp_bits', bits); document.getElementById('uBits').innerText = bits;
       var oid = 'SP' + Math.floor(1000 + Math.random() * 9000);
       var hist = JSON.parse(localStorage.getItem('sp_hist') || '[]');
-      hist.unshift({ id: oid, items: items.join(', '), tot: tot, status: 'Confirmed • Preparing Dispatch' });
-      localStorage.setItem('sp_hist', JSON.stringify(hist));
+
+      
