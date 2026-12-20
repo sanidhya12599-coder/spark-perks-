@@ -28,24 +28,23 @@
     .copy-btn { background: #fff; border: 1px solid #cbd5e1; padding: 0.22rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
     .btn { display: block; width: 100%; background: #4f46e5; color: #fff; text-align: center; text-decoration: none; padding: 0.7rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 50; overflow-y: auto; padding: 1rem; }
-    .modal-box { background: #fff; max-width: 520px; margin: 1.5rem auto; border-radius: 16px; padding: 1.25rem; }
+    .modal-box { background: #fff; max-width: 500px; margin: 1.5rem auto; border-radius: 16px; padding: 1.25rem; }
     .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; }
     .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1rem; }
     .stat { background: #eef2ff; padding: 0.75rem; border-radius: 10px; text-align: center; }
     .stat strong { display: block; font-size: 1.25rem; color: #4f46e5; }
     .inp, select { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.55rem; font-size: 0.9rem; }
-    .log-item { font-size: 0.82rem; padding: 0.45rem; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; }
     footer { text-align: center; padding: 1.2rem; font-size: 0.78rem; color: #64748b; border-top: 1px solid #e2e8f0; }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav"><div class="logo">Spark<span>Perks</span></div><button class="top-btn" onclick="openAdmin()">👤 Admin Profile</button></div>
+    <div class="nav"><div class="logo">Spark<span>Perks</span></div><button class="top-btn" onclick="openAdm()">👤 Admin Profile</button></div>
     <h1>Books, Stationery & DIY Partner Store</h1>
     <p>Copy discount codes & shop Crossword, Itsy Bitsy DIY, Classmate, Scooboo & more.</p>
   </header>
   <div class="controls">
-    <input id="q" class="search" placeholder="Search Crossword, Itsy Bitsy, Classmate, Scooboo, DIY..." onkeyup="render()" />
+    <input id="q" class="search" placeholder="Search Crossword, Itsy Bitsy, Classmate, Scooboo..." onkeyup="filterCards()" />
     <div class="cats">
       <button class="cat active" onclick="setCat('all',this)">All</button>
       <button class="cat" onclick="setCat('books',this)">📚 Books</button>
@@ -54,52 +53,51 @@
       <button class="cat" onclick="setCat('exam',this)">📖 Exam Guides</button>
     </div>
   </div>
-  <div class="wrap"><div class="grid" id="grid"></div></div>
-
-  <div class="modal" id="adminModal">
+  <div class="wrap">
+    <div class="grid" id="grid">
+      <div class="card" data-cat="books"><div class="top"><span>📚 Crossword Bookstores</span><span class="tag">15% Off</span></div><div class="offer">Flat 15% Off Novels & Storybooks</div><p class="desc">Apply code on fiction, non-fiction & kids books.</p><div class="code-row"><span>SPARKREAD15</span><button class="copy-btn" onclick="cp('SPARKREAD15',this)">Copy</button></div><a class="btn" href="https://crossword.in" target="_blank" onclick="trk('Crossword',45)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="diy"><div class="top"><span>✂️ Itsy Bitsy DIY & Craft</span><span class="tag">20% Off</span></div><div class="offer">Flat 20% Off DIY Kits, Resin & Clay</div><p class="desc">Hobby & DIY craft supplies for school projects.</p><div class="code-row"><span>DIYSPARK20</span><button class="copy-btn" onclick="cp('DIYSPARK20',this)">Copy</button></div><a class="btn" href="https://itsybitsy.in" target="_blank" onclick="trk('Itsy Bitsy',50)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="stationery"><div class="top"><span>✏️ Classmate Stationery</span><span class="tag">20% Off</span></div><div class="offer">Flat 20% Off Notebooks & Geometry Boxes</div><p class="desc">Save on spiral notebooks, registers & exam pads.</p><div class="code-row"><span>CLASS20</span><button class="copy-btn" onclick="cp('CLASS20',this)">Copy</button></div><a class="btn" href="https://amazon.in" target="_blank" onclick="trk('Classmate',30)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="stationery"><div class="top"><span>📒 Scooboo Planners</span><span class="tag">10% Off</span></div><div class="offer">10% Off Aesthetic Pens & Organizers</div><p class="desc">Partner code on journaling & study supplies.</p><div class="code-row"><span>SCOOBOO10</span><button class="copy-btn" onclick="cp('SCOOBOO10',this)">Copy</button></div><a class="btn" href="https://scooboo.in" target="_blank" onclick="trk('Scooboo',35)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="books"><div class="top"><span>📖 Sapna Book House</span><span class="tag">18% Off</span></div><div class="offer">Up to 18% Off Academic & General Books</div><p class="desc">Savings on textbooks & childrens encyclopedias.</p><div class="code-row"><span>SAPNA18</span><button class="copy-btn" onclick="cp('SAPNA18',this)">Copy</button></div><a class="btn" href="https://sapnaonline.com" target="_blank" onclick="trk('Sapna Books',40)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="books"><div class="top"><span>📕 Bookchor Book Boxes</span><span class="tag">₹100 Off</span></div><div class="offer">Flat ₹100 Off Pre-Loved & New Novels</div><p class="desc">Affordable fiction, mystery & manga collections.</p><div class="code-row"><span>CHOR100</span><button class="copy-btn" onclick="cp('CHOR100',this)">Copy</button></div><a class="btn" href="https://bookchor.com" target="_blank" onclick="trk('Bookchor',35)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="diy"><div class="top"><span>🎨 Camlin & Faber-Castell</span><span class="tag">18% Off</span></div><div class="offer">Flat 18% Off Sketchbooks & Acrylic Paints</div><p class="desc">Save on drawing kits, brush pens & art sets.</p><div class="code-row"><span>ARTKIT18</span><button class="copy-btn" onclick="cp('ARTKIT18',this)">Copy</button></div><a class="btn" href="https://amazon.in" target="_blank" onclick="trk('Camlin Art',25)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="stationery"><div class="top"><span>🖊️ Parker & Lamy Pens</span><span class="tag">25% Off</span></div><div class="offer">Up to 25% Off Fountain & Gift Pens</div><p class="desc">Partner pricing on premium writing instruments.</p><div class="code-row"><span>PARKER25</span><button class="copy-btn" onclick="cp('PARKER25',this)">Copy</button></div><a class="btn" href="https://amazon.in" target="_blank" onclick="trk('Parker Pens',55)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="diy"><div class="top"><span>🧪 Smartivity STEM DIY</span><span class="tag">15% Off</span></div><div class="offer">15% Off Wooden STEM Science & Robotics</div><p class="desc">Build working hydraulic & gear models at home.</p><div class="code-row"><span>STEMDIY15</span><button class="copy-btn" onclick="cp('STEMDIY15',this)">Copy</button></div><a class="btn" href="https://smartivity.in" target="_blank" onclick="trk('Smartivity',60)">Get Discount & Buy →</a></div>
+      <div class="card" data-cat="exam"><div class="top"><span>🎓 Oswaal & NCERT Guides</span><span class="tag">35% Off</span></div><div class="offer">Up to 35% Off Sample Papers & Olympiads</div><p class="desc">Discounted Class 1-12 question banks & guides.</p><div class="code-row"><span>EXAM35</span><button class="copy-btn" onclick="cp('EXAM35',this)">Copy</button></div><a class="btn" href="https://amazon.in" target="_blank" onclick="trk('Oswaal NCERT',40)">Get Discount & Buy →</a></div>
+    </div>
+  </div>
+  <div class="modal" id="adm">
     <div class="modal-box">
-      <div class="m-head"><h3>👤 Admin Profile & Profit</h3><button onclick="closeAdmin()" style="border:none;background:none;font-size:1.3rem;">✕</button></div>
-      <div id="pinGate">
-        <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.5rem;">Enter Admin PIN (Default: <strong>1234</strong>):</p>
-        <input id="pinInp" type="password" class="inp" placeholder="PIN" /><button class="btn" onclick="checkPin()">Unlock</button>
-      </div>
-      <div id="adminPanel" style="display:none;">
-        <div class="stat-row">
-          <div class="stat"><strong id="totClicks">0</strong><span>Buyer Visits</span></div>
-          <div class="stat"><strong id="estProfit">₹0</strong><span>Est. Profit</span></div>
-        </div>
-        <h4>💸 Payout & Redeem Method</h4>
-        <select id="payMode">
-          <option value="GPay / UPI">GPay / UPI Transfer</option>
-          <option value="Amazon Gift Card">Amazon Gift Card Redeem Code</option>
-          <option value="Google Play Redeem">Google Play Store Redeem Code</option>
-        </select>
-        <input id="payDetail" class="inp" placeholder="GPay UPI ID (e.g., name@okaxis) or Payout Email" />
-        <button class="btn" onclick="saveProfile()" style="margin-bottom:0.8rem;">Save Payout Settings</button>
-        <p id="profMsg" style="color:#10b981;font-size:0.82rem;font-weight:700;margin-bottom:0.6rem;"></p>
-        <h4>➕ Add Brand Link</h4>
-        <input id="nBrand" class="inp" placeholder="Brand Name (e.g., ✂️ Craftangles DIY)" />
-        <select id="nCat"><option value="stationery">Stationery</option><option value="books">Books</option><option value="diy">DIY & Craft</option><option value="exam">Exam Guides</option></select>
-        <input id="nDisc" class="inp" placeholder="Badge (e.g., 20% Off)" />
-        <input id="nOffer" class="inp" placeholder="Offer Title" />
-        <input id="nCode" class="inp" placeholder="Discount Code (e.g., SPARK20)" />
-        <input id="nUrl" class="inp" placeholder="Affiliate Link (https://...)" />
-        <input id="nComm" type="number" class="inp" placeholder="Est. Profit ₹ (e.g., 40)" />
-        <button class="btn" onclick="addBrand()" style="background:#0f172a;margin-bottom:0.8rem;">Add to Store</button>
-        <h4>📊 Buyer Activity</h4>
-        <div id="activityLog" style="max-height:120px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:8px;padding:0.4rem;"></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:1rem;"><h3>👤 Admin Profile</h3><button onclick="document.getElementById('adm').style.display='none'" style="border:none;background:none;font-size:1.2rem;">✕</button></div>
+      <div id="gate"><input id="pin" type="password" class="inp" placeholder="Enter PIN (1234)" /><button class="btn" onclick="unlock()">Unlock</button></div>
+      <div id="panel" style="display:none;">
+        <p style="margin-bottom:0.8rem;"><strong>Visits:</strong> <span id="cNum">0</span> | <strong>Est. Profit:</strong> <span id="pNum">₹0</span></p>
+        <select id="pMode"><option>GPay / UPI</option><option>Amazon Gift Card</option><option>Google Play Redeem</option></select>
+        <input id="pDet" class="inp" placeholder="GPay UPI ID or Redeem Email" />
+        <button class="btn" onclick="saveP()">Save Payout Settings</button>
+        <p id="pMsg" style="color:#10b981;font-weight:700;margin-top:0.5rem;"></p>
       </div>
     </div>
   </div>
-  <footer><strong>SparkPerks</strong> • Affiliate Disclosure: Qualifying purchases via partner links earn a commission at zero extra cost to you.</footer>
+  <footer><strong>SparkPerks</strong> • Official Partner Store</footer>
   <script>
-    const def = [
-      { id: 1, b: "📚 Crossword Bookstores", c: "books", t: "15% Off", o: "Flat 15% Off Novels & Storybooks", d: "Apply code on fiction, non-fiction & kids' books.", code: "SPARKREAD15", url: "https://crossword.in", comm: 45 },
-      { id: 2, b: "✂️ Itsy Bitsy DIY & Craft", c: "diy", t: "20% Off", o: "Flat 20% Off DIY Kits, Resin & Clay", d: "Hobby & DIY craft supplies for school projects.", code: "DIYSPARK20", url: "https://itsybitsy.in", comm: 50 },
-      { id: 3, b: "✏️ Classmate Stationery", c: "stationery", t: "20% Off", o: "Flat 20% Off Notebooks & Geometry Boxes", d: "Save on spiral notebooks, registers & exam pads.", code: "CLASS20", url: "https://amazon.in", comm: 30 },
-      { id: 4, b: "📒 Scooboo Planners & Desk", c: "stationery", t: "10% Off", o: "10% Off Aesthetic Pens & Organizers", d: "Partner code on journaling & study supplies.", code: "SCOOBOO10", url: "https://scooboo.in", comm: 35 },
-      { id: 5, b: "📖 Sapna Book House", c: "books", t: "18% Off", o: "Up to 18% Off Academic & General Books", d: "Savings on textbooks & children's encyclopedias.", code: "SAPNA18", url: "https://sapnaonline.com", comm: 40 },
-      { id: 6, b: "📕 Bookchor Book Boxes", c: "books", t: "₹100 Off", o: "Flat ₹100 Off Pre-Loved & New Novels", d: "Affordable fiction, mystery & manga collections.", code: "CHOR100", url: "https://bookchor.com", comm: 35 },
-      { id: 7, b: "🎨 Camlin & Faber-Castell", c: "diy", t: "18% Off", o: "Flat 18% Off Sketchbooks & Acrylic Paints", d: "Save on drawing kits, brush pens & art sets.", code: "ARTKIT18", url: "https://amazon.in", comm: 25 },
-      { id: 8, b: "🖊️ Parker & Lamy Pens", c: "stationery", t: "25% Off", o: "Up to 25% Off Fountain & Gift Pens", d: "Partner pricing on premium writing instruments.", code: "PARKER25", url: "https://amazon.in", comm: 55 },
-      { id: 9, b: "📝 Navneet & Youva", c: "stationery", t: "22% Off", o: "Flat 22% Off Long Books & Scrapbooks", d: "Bulk savings on school notebooks & project papers.", code: "YOUVA22", url: "https://amazon.in", comm: 25 },
+    var curCat = 'all';
+    function openAdm() { document.getElementById('adm').style.display = 'block'; }
+    function unlock() {
+      if (document.getElementById('pin').value === '1234') {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('panel').style.display = 'block';
+        document.getElementById('cNum').innerText = localStorage.getItem('sp_c') || '0';
+        document.getElementById('pNum').innerText = '₹' + (localStorage.getItem('sp_p') || '0');
+        document.getElementById('pDet').value = localStorage.getItem('sp_d') || '';
+      } else { alert('Wrong PIN (Default: 1234)'); }
+    }
+    function saveP() { localStorage.setItem('sp_d', document.getElementById('pDet').value); document.getElementById('pMsg').innerText = 'Saved!'; }
+    function cp(code, btn) { if (navigator.clipboard) navigator.clipboard.writeText(code); btn.innerText = 'Copied!'; setTimeout(function() { btn.innerText = 'Copy'; }, 1500); }
+    function trk(name, amt) { localStorage.setItem('sp_c', Number(localStorage.getItem('sp_c') || 0) + 1); localStorage.setItem('sp_p', Number(localStorage.getItem('sp_p') || 0) + amt); }
+    function setCat(c, el) { curCat = c; var b = document.querySelectorAll('.cat'); for (var i = 0; i < b.length; i++) b[i].classList.remove('active'); el.classList.add('active'); filterCards(); }
+    function filterCards() { var q = document.getElementById('q').value.toLowerCase(), cards = document.querySelectorAll('.card'); for (var i = 0; i < cards.length; i++) cards[i].style.display = ((curCat === 'all' || cards[i].getAttribute('data-cat') === curCat) && cards[i].innerText.toLowerCase().indexOf(q) > -1) ? 'flex' : 'none'; }
+  </script>
+</body>
+</html>
